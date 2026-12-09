@@ -18,7 +18,8 @@ export default function LessonsPage() {
     <p role="status">{message}</p>
     <AccountData load={getLessons} revision={revision}>{lessons => lessons.length ? lessons.map((lesson, index) =>
       <Fragment key={lesson.id}>
-      {lesson.unit_id !== lessons[index - 1]?.unit_id && <header className="pt-4"><p className="text-sm">{lesson.course_title}</p><h2 className="font-display text-xl">{lesson.unit_title}</h2></header>}
+      {lesson.level && lesson.level !== lessons[index - 1]?.level && <h2 className="font-display text-2xl pt-4 capitalize">{lesson.level} lessons</h2>}
+      {lesson.unit_id !== lessons[index - 1]?.unit_id && <header className="pt-4"><p className="text-sm">{lesson.course_title}</p><h3 className="font-display text-xl">{lesson.unit_title}</h3></header>}
       <details className="card p-5"><summary className="cursor-pointer font-bold">{lesson.title_en} · <span lang="ne" className="nepali-text">{lesson.title_ne}</span> {lesson.completed && '✓'}</summary>
         <p className="my-4">{lesson.description}</p>
         {(lesson.learning_goals as string[] | null)?.map(goal => <p key={goal} className="mb-4">{goal}</p>)}
