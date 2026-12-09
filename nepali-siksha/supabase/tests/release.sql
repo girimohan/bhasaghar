@@ -12,11 +12,13 @@ select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001'
 do $$
 declare starter public.lessons%rowtype;
 begin
-  assert (select count(*)=22 from public.lessons);
-  assert (select count(*)=22 from public.learning_path);
+  assert (select count(*)=30 from public.lessons);
+  assert (select count(*)=30 from public.learning_path);
   assert (select count(*)=6 from public.learning_path where unit_title='Keep a conversation going');
   assert (select title_en='Your first vowels' from public.learning_path order by course_order, unit_order, lesson_order limit 1);
-  select * into strict starter from public.lessons where slug='longer-family-call';
+  assert (select array_agg(lesson_order order by lesson_order)=array[1,2,3,4,5,6,7,8]
+          from public.learning_path where unit_title='Read and retell');
+  select * into strict starter from public.lessons where slug='story-paper-boat';
   perform public.complete_lesson(starter.id);
   perform public.complete_lesson(starter.id);
   assert (select count(*)=1 from public.lesson_progress);

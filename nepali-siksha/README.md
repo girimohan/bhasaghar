@@ -4,7 +4,7 @@ Nepali Siksha helps diaspora families practise Nepali through short lessons, a D
 
 ## Release scope
 
-- Students can complete 22 lessons across foundations, family conversations, and longer conversations. Supabase saves their completion, XP, streak, and first-lesson badge across devices. Flashcards, alphabet checkmarks, and practice quizzes are session activities. Pronunciation is available when the browser provides a Nepali voice.
+- Students can complete 30 lessons across foundations, family conversations, longer conversations, and short stories. Supabase saves their completion, XP, streak, and first-lesson badge across devices. Flashcards, alphabet checkmarks, and practice quizzes are session activities. Pronunciation is available when the browser provides a Nepali voice.
 - Parents can view XP and streaks for learners linked to them by the programme administrator.
 - Teachers can create and list their own classrooms. Enrolment, assignments, grading, and teacher reports are future work.
 - Administrators see account, learner, and classroom counts. Platform administration and family linking are currently operator tasks.
@@ -13,7 +13,7 @@ Nepali Siksha helps diaspora families practise Nepali through short lessons, a D
 
 1. Create a Supabase project for staging. Enable email/password sign-in and email confirmation.
 2. On a fresh database, apply the SQL files in `supabase/migrations` in filename order using the SQL Editor. The first migration creates the schema and the second seeds the curriculum. For an existing installation, back up the database, check its migration history, and apply only pending migrations. Keep signup disabled while applying migrations to an existing public installation.
-3. Migration 003 restricts browser access and provisions account-specific profiles. Before using an existing database, review the accounts already assigned the admin role against the operator's approved list. Earlier versions accepted a role from signup metadata. Migration 004 adds the four starter lessons and their completion function. Migration 005 adds 12 everyday Nepali lessons. Migration 006 adds six follow-up lessons and the ordered learning path used by the student portal. Apply migration 006 before deploying this version of the app.
+3. Migration 003 restricts browser access and provisions account-specific profiles. Before using an existing database, review the accounts already assigned the admin role against the operator's approved list. Earlier versions accepted a role from signup metadata. Migration 004 adds the four starter lessons and their completion function. Migration 005 adds 12 everyday Nepali lessons. Migration 006 adds six follow-up lessons and the ordered learning path used by the student portal. Migration 007 adds eight original short stories with word help, comprehension questions, and retelling activities. Apply pending migrations in order to publish the complete path.
 4. Set the Auth Site URL to the deployed origin and allow the exact confirmation and recovery destinations, `https://<your-host>/login` and `https://<your-host>/reset-password`. Configure and test the email delivery service using a real external mailbox.
 5. Copy the project URL and its public publishable or legacy anon key. These two values are the only application credentials.
 
