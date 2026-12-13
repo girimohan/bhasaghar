@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint src --ext .ts,.tsx",
     "db:migrate": "node scripts/migrate.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "vercel-build": "node scripts/migrate.mjs && next build"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.2",

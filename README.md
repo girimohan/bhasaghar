@@ -17,7 +17,7 @@ BhasaGhar runs on any PostgreSQL 16 database. Production uses a free Neon databa
 
 1. `db/setup/000_auth.sql` creates the `auth` schema the app owns: accounts (`auth.users`, bcrypt password hashes), sessions (`auth.sessions`), the `anon` and `authenticated` roles and `auth.uid()`. The server runs every signed-in query as `authenticated` with `auth.uid()` set to the account, so the row-level security policies in the migrations still apply.
 2. The files in `db/migrations` create the schema and seed the curriculum, in filename order. Migration 003 restricts access and provisions account-specific profiles. Migration 004 adds the four starter lessons and their completion function. Migration 005 adds 12 everyday Nepali lessons. Migration 006 adds six follow-up lessons and the ordered learning path. Migration 007 adds eight original short stories. Migration 008 adds the intermediate family-story unit.
-3. `DATABASE_URL=... npm run db:migrate` applies whatever is pending, once each, over Neon's HTTPS driver, and records them in `public.schema_migrations`.
+3. `DATABASE_URL=... npm run db:migrate` applies whatever is pending, once each, over Neon's HTTPS driver, and records them in `public.schema_migrations`. On Vercel, `vercel-build` runs it before every build, so merging a new migration applies it.
 
 Sign-up creates the account and signs it in right away; there is no email confirmation. Password reset by email is not available until an email service is added; signed-in users can change their password at `/reset-password`.
 
