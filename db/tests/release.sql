@@ -1,6 +1,6 @@
 -- Run after all migrations in the disposable database.
 begin;
-insert into auth.users values
+insert into auth.users(id, raw_user_meta_data) values
   ('00000000-0000-4000-8000-000000000001','{"role":"student","full_name":"First learner"}'),
   ('00000000-0000-4000-8000-000000000002','{"role":"parent","full_name":"Parent"}'),
   ('00000000-0000-4000-8000-000000000003','{"role":"teacher","full_name":"Teacher"}'),

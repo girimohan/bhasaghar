@@ -1,10 +1,10 @@
-﻿'use client'
+'use client'
 
 import { useState, useEffect } from 'react'
 import { useAccount } from './PortalAccess'
 
 export function AccountData<T>({ load, children, revision = 0 }: {
-  load: (id: string) => Promise<T>
+  load: () => Promise<T>
   children: (value: T) => React.ReactNode
   revision?: number
 }) {
@@ -15,7 +15,7 @@ export function AccountData<T>({ load, children, revision = 0 }: {
   useEffect(() => {
     let active = true
     setError(false)
-    load(id).then(result => { if (active) setValue(result) })
+    load().then(result => { if (active) setValue(result) })
       .catch(() => { if (active) setError(true) })
     return () => { active = false }
   }, [load, id, revision, attempt])

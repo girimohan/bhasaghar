@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Eye, EyeOff, ArrowRight, ArrowLeft } from 'lucide-react'
-import { signIn, getProfile } from '@/lib/supabase/queries'
+import { signIn } from '@/lib/actions'
 
 export default function LoginPage() {
   const [message, setMessage] = useState('')
@@ -19,11 +19,9 @@ export default function LoginPage() {
     setMessage('')
     setLoading(true)
     try {
-      const { data, error } = await signIn(email, password)
-      if (error) throw error
-
-      const profile = await getProfile(data.user.id)
-      router.replace('/' + profile.role)
+      const result = await signIn(email, password)
+      if (!result.ok) throw new Error(result.error)
+      router.replace('/' + result.value.role)
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Sign in failed'
       setMessage(msg)
