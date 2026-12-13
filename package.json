@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/migrate.mjs --if-configured && next build",
+    "build": "node scripts/migrate.mjs --if-configured && node scripts/import-accounts.mjs && next build",
     "start": "next start",
     "lint": "eslint src --ext .ts,.tsx",
     "db:migrate": "node scripts/migrate.mjs",
