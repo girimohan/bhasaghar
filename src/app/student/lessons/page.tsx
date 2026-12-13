@@ -14,7 +14,7 @@ export default function LessonsPage() {
     catch { setMessage('Could not save your progress. Please try again.') }
     finally { setPending('') }
   }
-  return <section className="space-y-4"><h1 className="font-display text-3xl">Your Nepali learning path</h1>
+  return <section className="page !gap-4"><header className="page-head"><p className="eyebrow" lang="ne">पाठ</p><h1>Your Nepali learning path</h1></header>
     <p role="status">{message}</p>
     <AccountData load={getLessons} revision={revision}>{lessons => lessons.length ? lessons.map((lesson, index) =>
       <Fragment key={lesson.id}>
