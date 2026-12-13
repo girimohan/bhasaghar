@@ -23,7 +23,7 @@ Sign-up creates the account and signs it in right away; there is no email confir
 
 `db/setup/001_password_reset.sql` adds password reset by email. `/forgot-password` emails a link to `/set-password` that works once and expires in 30 minutes; only a SHA-256 hash of its token is stored. The form gives the same answer whether or not an account exists and sends the email after responding. It allows 3 requests an hour per email and 10 per network. Using a link sets the new password and signs the account out everywhere.
 
-Email goes through Brevo when `BREVO_API_KEY` and `EMAIL_FROM` (a sender address verified in Brevo) are set, or through Resend when `RESEND_API_KEY` is set. Brevo's free plan sends 300 emails a day to anyone without a domain of your own; Resend's free plan without a verified domain only delivers to the Resend account owner. If email is not set up or does not arrive, anyone with the database URL can make a link: `DATABASE_URL=... npm run reset-link -- person@example.com`.
+Email goes through Brevo when `BREVO_API_KEY` and `EMAIL_FROM` (a sender address verified in Brevo) are set, or through Resend when `RESEND_API_KEY` is set. Brevo's free plan sends 300 emails a day to anyone without a domain of your own; Resend's free plan without a verified domain only delivers to the Resend account owner. Brevo disables a key after 90 days unused, so a weekly Vercel Cron job (`vercel.json`) calls `/api/cron/email-keepalive`, which needs `CRON_SECRET` set. If email is not set up or does not arrive, anyone with the database URL can make a link: `DATABASE_URL=... npm run reset-link -- person@example.com`.
 
 ## Build and deploy
 
