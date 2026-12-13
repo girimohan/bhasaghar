@@ -1,0 +1,488 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Serif+Devanagari:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --font-display:  'Playfair Display', Georgia, serif;
+  --font-body:     'DM Sans', system-ui, sans-serif;
+  --font-nepali:   'Noto Serif Devanagari', serif;
+  --font-mono:     'DM Mono', monospace;
+
+  /* Brand palette */
+  --color-brand:      #D4831A;
+  --color-brand-dark: #B86213;
+  --color-brand-deep: #3a1608;
+  --color-crimson:    #DC143C;
+  --color-nepal-blue: #003893;
+  --color-gold:       #E8B84B;
+
+  /* Surfaces */
+  --color-bg:         #FFFBF5;
+  --color-card:       #FFF8EE;
+  --color-border:     #E8D5B0;
+  --color-text:       #2D1A08;
+  --color-text-muted: #7A5A3A;
+
+  /* Shadows */
+  --shadow-sm:   0 1px 3px rgba(58,22,8,0.06), 0 1px 2px rgba(58,22,8,0.04);
+  --shadow-md:   0 4px 24px rgba(58,22,8,0.08), 0 1px 4px rgba(58,22,8,0.04);
+  --shadow-lg:   0 8px 40px rgba(58,22,8,0.12), 0 2px 8px rgba(58,22,8,0.06);
+  --shadow-glow: 0 0 30px rgba(212,131,26,0.25);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Nepali script rendering */
+.nepali-text,
+[lang="ne"] {
+  font-family: var(--font-nepali);
+  line-height: 1.8;
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+.font-display { font-family: var(--font-display); }
+.font-nepali  { font-family: var(--font-nepali); }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* ============================================================
+   COMPONENT PRIMITIVES
+   ============================================================ */
+
+/* Card */
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-md);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.75rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+  border: none;
+  outline: none;
+}
+
+.btn-primary {
+  background: var(--color-brand);
+  color: white;
+  box-shadow: 0 2px 8px rgba(212,131,26,0.3);
+}
+.btn-primary:hover {
+  background: var(--color-brand-dark);
+  box-shadow: 0 4px 16px rgba(212,131,26,0.4);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--color-card);
+  color: var(--color-text);
+  border: 1.5px solid var(--color-border);
+}
+.btn-secondary:hover {
+  background: white;
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+  padding: 0.5rem 0.75rem;
+}
+.btn-ghost:hover {
+  background: rgba(212,131,26,0.08);
+  color: var(--color-brand);
+}
+
+.btn-danger {
+  background: #fee2e2;
+  color: #dc2626;
+}
+.btn-danger:hover {
+  background: #dc2626;
+  color: white;
+}
+
+/* Inputs */
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: white;
+  border: 1.5px solid var(--color-border);
+  border-radius: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+}
+.input:focus {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px rgba(212,131,26,0.12);
+}
+.input::placeholder {
+  color: #C4A882;
+}
+
+/* Label */
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 0.375rem;
+  letter-spacing: 0.01em;
+}
+
+/* Badge pill */
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.badge-pill-brand {
+  background: rgba(212,131,26,0.12);
+  color: var(--color-brand-dark);
+}
+.badge-pill-crimson {
+  background: rgba(220,20,60,0.1);
+  color: var(--color-crimson);
+}
+.badge-pill-green {
+  background: rgba(34,197,94,0.1);
+  color: #15803d;
+}
+.badge-pill-blue {
+  background: rgba(59,130,246,0.1);
+  color: #1d4ed8;
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 8px;
+  background: var(--color-border);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-brand), var(--color-gold));
+  border-radius: 9999px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* XP Pill */
+.xp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.6rem;
+  background: linear-gradient(135deg, #E8B84B, #D4831A);
+  color: white;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   ALPHABET CARD
+   ============================================================ */
+.alphabet-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  background: white;
+  border: 2px solid var(--color-border);
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+.alphabet-card:hover {
+  border-color: var(--color-brand);
+  box-shadow: var(--shadow-glow);
+  transform: scale(1.04);
+}
+.alphabet-card.mastered {
+  background: rgba(212,131,26,0.06);
+  border-color: var(--color-brand);
+}
+.alphabet-card .char {
+  font-family: var(--font-nepali);
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1;
+}
+.alphabet-card .roman {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+}
+
+/* ============================================================
+   VOCABULARY CARD (flip)
+   ============================================================ */
+.vocab-flip-card {
+  perspective: 1000px;
+  cursor: pointer;
+}
+.vocab-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.vocab-flip-card.flipped .vocab-flip-inner {
+  transform: rotateY(180deg);
+}
+.vocab-flip-front,
+.vocab-flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+.vocab-flip-front {
+  background: white;
+  border: 2px solid var(--color-border);
+}
+.vocab-flip-back {
+  background: linear-gradient(135deg, var(--color-brand), #B86213);
+  color: white;
+  transform: rotateY(180deg);
+}
+
+/* ============================================================
+   QUIZ OPTION
+   ============================================================ */
+.quiz-option {
+  width: 100%;
+  padding: 0.875rem 1.25rem;
+  background: white;
+  border: 2px solid var(--color-border);
+  border-radius: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+}
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--color-brand);
+  background: rgba(212,131,26,0.04);
+}
+.quiz-option.selected {
+  border-color: var(--color-brand);
+  background: rgba(212,131,26,0.08);
+}
+.quiz-option.correct {
+  border-color: #22c55e;
+  background: rgba(34,197,94,0.1);
+  color: #15803d;
+}
+.quiz-option.incorrect {
+  border-color: #ef4444;
+  background: rgba(239,68,68,0.1);
+  color: #dc2626;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #C4A882; }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes celebrate {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.2) rotate(5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.animate-fadeInUp    { animation: fadeInUp 0.4s ease forwards; }
+.animate-fadeIn      { animation: fadeIn 0.3s ease forwards; }
+.animate-scaleIn     { animation: scaleIn 0.3s ease forwards; }
+.animate-slideInRight{ animation: slideInRight 0.3s ease forwards; }
+.animate-celebrate   { animation: celebrate 0.5s ease; }
+
+/* Stagger children */
+.stagger-children > * { opacity: 0; animation: fadeInUp 0.4s ease forwards; }
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.10s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.20s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.30s; }
+
+/* ============================================================
+   DASHBOARD LAYOUT
+   ============================================================ */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+@media (max-width: 1023px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sidebar */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: white;
+  border-right: 1px solid var(--color-border);
+  flex-direction: column;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.sidebar-nav-item:hover {
+  background: rgba(212,131,26,0.06);
+  color: var(--color-brand);
+}
+.sidebar-nav-item.active {
+  background: rgba(212,131,26,0.1);
+  color: var(--color-brand-dark);
+  font-weight: 600;
+}
+
+/* ============================================================
+   LOADING STATES
+   ============================================================ */
+.skeleton {
+  background: linear-gradient(90deg, #f0e6d3 25%, #f8f0e8 50%, #f0e6d3 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 0.5rem;
+}
+
+/* ============================================================
+   LEVEL BADGES
+   ============================================================ */
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.level-beginner    { background: #dcfce7; color: #15803d; }
+.level-elementary  { background: #dbeafe; color: #1d4ed8; }
+.level-intermediate{ background: rgba(212,131,26,0.15); color: var(--color-brand-dark); }
+.level-advanced    { background: #fce7f3; color: #be185d; }
+
+/* ============================================================
+   TOAST OVERRIDES (react-hot-toast)
+   ============================================================ */
+.toast-nepali {
+  font-family: var(--font-nepali) !important;
+}

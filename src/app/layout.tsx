@@ -1,18 +1,39 @@
-import type { Metadata } from 'next'
-import './globals.css'
+import type { Metadata, Viewport } from 'next'
+import '@/styles/globals.css'
 
 export const metadata: Metadata = {
   title: {
+    default: 'भाषाघर — BhasaGhar',
     template: '%s | BhasaGhar',
-    default: 'BhasaGhar — Nepali Kids Learning Platform',
   },
-  description:
-    'Professional Nepali language education for diaspora kids ages 4–14. Live classes, cultural stories, quizzes, and progress tracking.',
-  keywords: ['Nepali language', 'kids learning', 'diaspora', 'Nepal', 'BhasaGhar'],
+  description: 'Learn Nepali language and culture — designed for diaspora children around the world. Practise Devanagari, everyday words, greetings, and counting through short lessons.',
+  keywords: ['nepali language', 'learn nepali', 'devanagari', 'nepali for kids', 'nepali diaspora', 'nepali lessons'],
+  authors: [{ name: 'BhasaGhar' }],
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    siteName: 'BhasaGhar',
+    title: 'BhasaGhar — Learn Nepali Online',
+    description: 'Interactive Nepali language learning for diaspora children.',
+  },
 }
 
-// Root layout — next-intl requires locale-specific HTML/body in [locale]/layout.tsx
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#D4831A',
+}
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      </head>
+      <body>
+        {children}
+      </body>
+    </html>
+  )
 }
-
