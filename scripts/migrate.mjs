@@ -7,7 +7,11 @@ import { neon } from '@neondatabase/serverless'
 import { splitStatements } from './split-sql.mjs'
 
 const url = process.env.DATABASE_URL || process.env.POSTGRES_URL
-if (!url) throw new Error('Set DATABASE_URL first.')
+if (!url) {
+  // `npm run build` calls this with --if-configured so builds without a database (CI) still work.
+  if (process.argv.includes('--if-configured')) { console.log('DATABASE_URL not set; skipping migrations.'); process.exit(0) }
+  throw new Error('Set DATABASE_URL first.')
+}
 const sql = neon(url)
 
 const root = new URL('..', import.meta.url).pathname

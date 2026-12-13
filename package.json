@@ -4,12 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/migrate.mjs --if-configured && next build",
     "start": "next start",
     "lint": "eslint src --ext .ts,.tsx",
     "db:migrate": "node scripts/migrate.mjs",
-    "typecheck": "tsc --noEmit",
-    "vercel-build": "node scripts/migrate.mjs && next build"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.2",
