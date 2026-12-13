@@ -1,6 +1,8 @@
 # BhasaGhar
 
-BhasaGhar helps diaspora families practise Nepali through short lessons, a Devanagari explorer, vocabulary flashcards, a practice quiz, and cultural readings. The alphabet explorer at `/lessons/demo` is available without an account.
+BhasaGhar helps diaspora families practise Nepali through short lessons, a Devanagari explorer, vocabulary flashcards, a practice quiz, and cultural readings. The alphabet explorer, vocabulary, culture readings, practice quiz and typing tutor are available without an account under `/learn`.
+
+The typing tutor (`/learn/typing`, and `/student/typing` for signed-in students) teaches the keyboard row by row with a finger-coloured on-screen keyboard, then moves on to romanized Nepali words and short sentences with a word helper that shows the Devanagari and meaning. Stars are kept in the browser's local storage; nothing is written to Supabase.
 
 ## Release scope
 

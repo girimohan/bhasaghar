@@ -1,24 +1,59 @@
-﻿'use client'
+'use client'
 
 import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 import { AccountData } from '@/components/AccountData'
 import { useAccount } from '@/components/PortalAccess'
 import { getLearnerStats } from '@/lib/supabase/queries'
 
-const activities = [
-  ['lessons', 'Nepali lessons', 'Read a short lesson and complete its practice prompt.'],
-  ['alphabet', 'Alphabet explorer', 'Explore letters, sounds, and example words.'],
-  ['vocabulary', 'Vocabulary flashcards', 'Practise everyday words with flashcards.'],
-  ['quiz', 'Practice quiz', 'Test yourself and review your answers.'],
-  ['culture', 'Nepali culture', 'Discover festivals, food, and traditions.'],
-  ['achievements', 'Achievements', 'See the badges you have earned.'],
+const CHAPTERS = [
+  ['lessons', 'पाठ', 'Lessons', 'Read a short lesson and complete its practice prompt.'],
+  ['alphabet', 'वर्णमाला', 'Alphabet', 'Explore letters, sounds and example words.'],
+  ['vocabulary', 'शब्दकोश', 'Vocabulary', 'Practise everyday words with flashcards.'],
+  ['culture', 'संस्कृति', 'Culture', 'Discover festivals, food and traditions.'],
+]
+
+const TOOLS = [
+  ['typing', '⌨️', 'Typing tutor', 'Learn the keyboard, then type Nepali words.'],
+  ['quiz', '✏️', 'Practice quiz', 'Test yourself and review your answers.'],
+  ['achievements', '🏅', 'Achievements', 'See the badges you have earned.'],
 ]
 
 export default function StudentDashboard() {
   const profile = useAccount()
-  return <section className="space-y-6"><h1 className="font-display text-3xl">Namaste, {profile.display_name || profile.full_name}</h1>
-    <AccountData load={getLearnerStats}>{stats => <p>{stats.total_xp} XP · {stats.current_streak} day streak</p>}</AccountData>
-    <div className="grid gap-4 sm:grid-cols-2">{activities.map(([path,title,detail]) =>
-      <Link className="card p-5" key={path} href={'/student/' + path}><h2 className="font-bold">{title}</h2><p>{detail}</p></Link>)}</div>
-  </section>
+  return (
+    <div className="page">
+      <header className="page-head">
+        <p className="eyebrow" lang="ne">नमस्ते</p>
+        <h1>Namaste, {profile.display_name || profile.full_name}</h1>
+        <AccountData load={getLearnerStats}>{stats => <p className="muted">{stats.total_xp} XP · {stats.current_streak} day streak</p>}</AccountData>
+      </header>
+
+      <section className="space-y-3">
+        <h2 className="section-title">Chapters</h2>
+        <div className="list">
+          {CHAPTERS.map(([path, ne, title, detail]) => (
+            <Link key={path} href={'/student/' + path} className="list-row">
+              <span lang="ne" className="list-mark">{ne.slice(0, 1)}</span>
+              <span className="flex-1"><strong>{title}</strong><span className="block muted text-sm">{detail}</span></span>
+              <ArrowRight size={16} className="muted" />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="section-title">Tools</h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {TOOLS.map(([path, emoji, title, detail]) => (
+            <Link key={path} href={'/student/' + path} className="tile">
+              <span className="text-2xl" aria-hidden="true">{emoji}</span>
+              <strong>{title}</strong>
+              <span className="muted text-sm">{detail}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
+  )
 }
