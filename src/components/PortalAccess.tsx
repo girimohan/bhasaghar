@@ -1,9 +1,8 @@
-﻿'use client'
+'use client'
 
 import { createContext, useContext, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { supabase } from '@/lib/supabase/client'
-import { getProfile } from '@/lib/supabase/queries'
+import { currentProfile } from '@/lib/actions'
 import type { Profile } from '@/lib/types/database'
 
 const Account = createContext<Profile | null>(null)
@@ -21,34 +20,21 @@ export function PortalAccess({ role, children }: { role: Profile['role']; childr
   const [attempt, retry] = useState(0)
 
   useEffect(() => {
-    let generation = 0
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      const current = ++generation
-      setError(false)
-      if (!session) {
+    let active = true
+    setError(false)
+    currentProfile().then(account => {
+      if (!active) return
+      if (!account) {
         setProfile(null)
         router.replace('/login')
-        return
+      } else if (account.role !== role) {
+        setProfile(null)
+        router.replace('/' + account.role)
+      } else {
+        setProfile(account)
       }
-      setProfile(previous => previous?.id === session.user.id ? previous : null)
-      // Run the profile query after the auth callback releases its session lock.
-      setTimeout(async () => {
-        if (current !== generation) return
-        try {
-          const account = await getProfile(session.user.id)
-          if (current !== generation) return
-          if (account.role !== role) {
-            setProfile(null)
-            router.replace('/' + account.role)
-          } else {
-            setProfile(account)
-          }
-        } catch {
-          if (current === generation) { setProfile(null); setError(true) }
-        }
-      }, 0)
-    })
-    return () => { generation++; data.subscription.unsubscribe() }
+    }).catch(() => { if (active) { setProfile(null); setError(true) } })
+    return () => { active = false }
   }, [role, router, attempt])
 
   if (!profile) return <main className="p-8" aria-live="polite">

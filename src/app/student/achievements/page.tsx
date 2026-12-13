@@ -1,7 +1,7 @@
-﻿'use client'
+'use client'
 
 import { AccountData } from '@/components/AccountData'
-import { getBadges } from '@/lib/supabase/queries'
+import { getBadges } from '@/lib/actions'
 
 export default function AchievementsPage() {
   return <section className="page !gap-4"><header className="page-head"><p className="eyebrow" lang="ne">पुरस्कार</p><h1>Your achievements</h1></header>
