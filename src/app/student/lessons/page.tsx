@@ -1,8 +1,8 @@
-﻿'use client'
+'use client'
 
 import { Fragment, useState } from 'react'
 import { AccountData } from '@/components/AccountData'
-import { finishLesson, getLessons } from '@/lib/supabase/queries'
+import { finishLesson, getLessons } from '@/lib/actions'
 
 export default function LessonsPage() {
   const [revision, refresh] = useState(0)

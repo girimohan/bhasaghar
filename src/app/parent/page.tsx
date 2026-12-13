@@ -1,7 +1,7 @@
-﻿'use client'
+'use client'
 
 import { AccountData } from '@/components/AccountData'
-import { getFamily } from '@/lib/supabase/queries'
+import { getFamily } from '@/lib/actions'
 
 export default function ParentDashboard() {
   return <section className="space-y-4"><h1 className="font-display text-3xl">Family progress</h1>

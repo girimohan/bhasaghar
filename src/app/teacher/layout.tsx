@@ -8,7 +8,7 @@ import {
   LayoutDashboard, Users, ClipboardList, BookOpen,
   BarChart2, Settings, LogOut, Menu, X, Bell
 } from 'lucide-react'
-import { signOut } from '@/lib/supabase/queries'
+import { signOut } from '@/lib/actions'
 
 const NAV = [
   { icon: LayoutDashboard, label: 'Dashboard',   href: '/teacher' },

@@ -1,12 +1,10 @@
-﻿'use client'
+'use client'
 
 import { useState } from 'react'
 import { AccountData } from '@/components/AccountData'
-import { useAccount } from '@/components/PortalAccess'
-import { createRoom, getRooms } from '@/lib/supabase/queries'
+import { createRoom, getRooms } from '@/lib/actions'
 
 export default function TeacherDashboard() {
-  const {id} = useAccount()
   const [name, setName] = useState('')
   const [pending, setPending] = useState(false)
   const [revision, refresh] = useState(0)
@@ -15,7 +13,7 @@ export default function TeacherDashboard() {
     event.preventDefault()
     if (!name.trim() || pending) return
     setPending(true)
-    try { await createRoom(id,name); setName(''); setMessage('Classroom created.'); refresh(n => n + 1) }
+    try { await createRoom(name); setName(''); setMessage('Classroom created.'); refresh(n => n + 1) }
     catch { setMessage('Could not create the classroom. Try again.') }
     finally { setPending(false) }
   }

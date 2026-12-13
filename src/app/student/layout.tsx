@@ -6,7 +6,7 @@ import {
 } from 'lucide-react'
 import { PortalAccess } from '@/components/PortalAccess'
 import { AppShell, type NavGroup } from '@/components/AppShell'
-import { signOut } from '@/lib/supabase/queries'
+import { signOut } from '@/lib/actions'
 
 const GROUPS: NavGroup[] = [
   { title: 'Learn', items: [

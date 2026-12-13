@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { AccountData } from '@/components/AccountData'
 import { useAccount } from '@/components/PortalAccess'
-import { getLearnerStats } from '@/lib/supabase/queries'
+import { getLearnerStats } from '@/lib/actions'
 
 const CHAPTERS = [
   ['lessons', 'पाठ', 'Lessons', 'Read a short lesson and complete its practice prompt.'],

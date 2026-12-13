@@ -1,7 +1,7 @@
-﻿'use client'
+'use client'
 
 import { AccountData } from '@/components/AccountData'
-import { getPlatformCounts } from '@/lib/supabase/queries'
+import { getPlatformCounts } from '@/lib/actions'
 
 export default function AdminDashboard() {
   return <section className="space-y-5"><h1 className="font-display text-3xl">Platform overview</h1>

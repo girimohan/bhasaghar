@@ -4,7 +4,7 @@ import { Suspense, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Eye, EyeOff, ArrowRight, ArrowLeft, Check } from 'lucide-react'
-import { signUp } from '@/lib/supabase/queries'
+import { signUp } from '@/lib/actions'
 
 const ROLES = [
   {
@@ -57,10 +57,9 @@ function RegistrationForm() {
     setMessage('')
     setLoading(true)
     try {
-      const { data, error } = await signUp(email, password, fullName, role)
-      if (error) throw error
-      if (data.session) router.replace('/' + role)
-      else setMessage('Check your email for a confirmation link, then sign in.')
+      const result = await signUp(email, password, fullName, role)
+      if (!result.ok) throw new Error(result.error)
+      router.replace('/' + result.value.role)
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Registration failed'
       setMessage(msg)

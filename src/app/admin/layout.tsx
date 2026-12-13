@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { PortalAccess } from '@/components/PortalAccess'
 import { usePathname, useRouter } from 'next/navigation'
 import { LayoutDashboard, Users, BookOpen, BarChart2, Settings, LogOut, Menu, X, Shield } from 'lucide-react'
-import { signOut } from '@/lib/supabase/queries'
+import { signOut } from '@/lib/actions'
 
 const NAV = [
   { icon: LayoutDashboard, label: 'Dashboard', href: '/admin' },
