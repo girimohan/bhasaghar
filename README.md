@@ -19,7 +19,11 @@ BhasaGhar runs on any PostgreSQL 16 database. Production uses a free Neon databa
 2. The files in `db/migrations` create the schema and seed the curriculum, in filename order. Migration 003 restricts access and provisions account-specific profiles. Migration 004 adds the four starter lessons and their completion function. Migration 005 adds 12 everyday Nepali lessons. Migration 006 adds six follow-up lessons and the ordered learning path. Migration 007 adds eight original short stories. Migration 008 adds the intermediate family-story unit.
 3. `DATABASE_URL=... npm run db:migrate` applies whatever is pending, once each, over Neon's HTTPS driver, and records them in `public.schema_migrations`. `npm run build` runs it first whenever `DATABASE_URL` is set, so on Vercel merging a new migration applies it.
 
-Sign-up creates the account and signs it in right away; there is no email confirmation. Password reset by email is not available until an email service is added; signed-in users can change their password at `/reset-password`.
+Sign-up creates the account and signs it in right away; there is no email confirmation. Signed-in users can change their password at `/reset-password`.
+
+`db/setup/001_password_reset.sql` adds password reset by email. `/forgot-password` emails a link to `/set-password` that works once and expires in 30 minutes; only a SHA-256 hash of its token is stored. The form gives the same answer whether or not an account exists and sends the email after responding. It allows 3 requests an hour per email and 10 per network. Using a link sets the new password and signs the account out everywhere.
+
+Email goes through Brevo when `BREVO_API_KEY` and `EMAIL_FROM` (a sender address verified in Brevo) are set, or through Resend when `RESEND_API_KEY` is set. Brevo's free plan sends 300 emails a day to anyone without a domain of your own; Resend's free plan without a verified domain only delivers to the Resend account owner. If email is not set up or does not arrive, anyone with the database URL can make a link: `DATABASE_URL=... npm run reset-link -- person@example.com`.
 
 ## Build and deploy
 
@@ -39,6 +43,7 @@ For Vercel, import the source into a Next.js project with this directory as its 
 - Open `/api/health`. Expect HTTP 200 and `{"status":"ready"}` when a signed-out visitor can read the seeded alphabet. HTTP 503 indicates the dependency is unavailable. This check covers the alphabet read only.
 - Create a student, sign in, and complete one lesson twice. Refresh and sign in on a second device. Confirm one completion, one XP award, and one first-lesson badge.
 - Change a password at `/reset-password`, sign out and sign in with the new password.
+- Ask for a reset at `/forgot-password`, open the emailed link, set a new password and sign in with it. Open the link again and expect it to be refused.
 - Create two test families. After verifying the relationship, an operator can add the parent and student profile UUIDs to `family_links` with SQL in the Neon console. Check that each parent sees only their linked learner. Confirm each teacher sees only their own classrooms.
 - Verify that a signed-out visit to a portal returns to sign-in. Test role changes, sign-out, navigation, and the alphabet explorer on a phone.
 - Before inviting families, publish the programme operator's privacy notice and contact details, and establish who handles family-link requests and account deletion.

@@ -29,7 +29,9 @@ jobs:
           PGUSER: postgres
           PGPASSWORD: local_ci_only
         run: |
-          psql -v ON_ERROR_STOP=1 -f db/setup/000_auth.sql
+          for setup in db/setup/*.sql; do
+            psql -v ON_ERROR_STOP=1 -f "$setup"
+          done
           for migration in db/migrations/*.sql; do
             psql -v ON_ERROR_STOP=1 -f "$migration"
           done
