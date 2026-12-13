@@ -9,5 +9,5 @@ export const CHAPTERS = [
 
 export const TOOLS = [
   { href: '/learn/typing', emoji: '⌨️', title: 'Typing tutor', detail: 'Learn the keyboard row by row, then type Nepali words.' },
-  { href: '/learn/quiz', emoji: '✏️', title: 'Practice quiz', detail: 'Check what you know and review your answers.' },
+  { href: '/learn/quiz', emoji: '✏️', title: 'Practice quiz', detail: 'Hundreds of questions in four levels, from age 4 to adult.' },
 ]
