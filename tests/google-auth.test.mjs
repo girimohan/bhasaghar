@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { generateKeyPairSync, sign, randomBytes } from 'node:crypto'
 import { verifyGoogleToken, statesMatch } from '../src/lib/server/googleToken.ts'
-import { googleRole } from '../src/lib/googleAuth.ts'
+import { googleRole, googleAuthErrorPath, googleStartOriginMatches, googleErrorMessage } from '../src/lib/googleAuth.ts'
 
 const key = generateKeyPairSync('rsa', { modulusLength: 2048 })
 const jwk = { ...key.publicKey.export({ format: 'jwk' }), kid: 'test-key', use: 'sig', alg: 'RS256' }
@@ -48,4 +48,17 @@ test('OAuth state must match a valid browser state exactly', () => {
 test('only student, teacher and parent are valid self-service roles', () => {
   for (const role of ['student', 'parent', 'teacher']) assert.equal(googleRole(role), role)
   for (const role of ['admin', 'owner', '', null, undefined, ['parent']]) assert.equal(googleRole(role), null)
+})
+
+test('reject mismatched canonical OAuth origin before starting authorization', () => {
+  const apex = 'https://bhasaghar.com'
+  const www = 'https://www.bhasaghar.com'
+  assert.equal(googleStartOriginMatches(www,www), true)
+  assert.equal(googleStartOriginMatches(www,apex), false)
+  assert.equal(googleStartOriginMatches(apex,www), false)
+  assert.equal(googleStartOriginMatches('http://www.bhasaghar.com',www), false)
+  assert.equal(googleStartOriginMatches('https://bhasaghar.vercel.app',www), false)
+  assert.equal(googleAuthErrorPath('login','student','origin_mismatch'), '/login?google_error=origin_mismatch')
+  assert.equal(googleAuthErrorPath('register','parent','origin_mismatch'), '/register?google_error=origin_mismatch&role=parent')
+  assert.match(googleErrorMessage('origin_mismatch'), /address does not match/)
 })
