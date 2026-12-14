@@ -20,7 +20,8 @@ export default function HomePage() {
         <nav className="flex items-center gap-1 text-sm">
           <Link href="/learn" className="nav-link hidden sm:inline-flex">Explore</Link>
           <Link href="/learn/typing" className="nav-link hidden sm:inline-flex">Typing tutor</Link>
-          <Link href="/about" className="nav-link hidden sm:inline-flex">About</Link>
+          <Link href="/classes" className="nav-link hidden md:inline-flex">Live classes</Link>
+          <Link href="/about" className="nav-link hidden lg:inline-flex">About</Link>
           <Link href="/login" className="nav-link">Sign in</Link>
           <Link href="/register" className="btn btn-primary btn-sm">Start free</Link>
         </nav>
@@ -37,8 +38,18 @@ export default function HomePage() {
           <div className="flex flex-wrap gap-3">
             <Link href="/learn" className="btn btn-primary">Start exploring <ArrowRight size={16} /></Link>
             <Link href="/learn/typing" className="btn btn-secondary">⌨️ Try the typing tutor</Link>
+            <Link href="/classes" className="btn btn-secondary">Live Nepali classes <ArrowRight size={16} /></Link>
           </div>
           <p className="hero-letters" lang="ne" aria-hidden="true">अ आ इ ई उ क ख ग घ</p>
+        </section>
+
+        <section className="landing-section" aria-labelledby="live-class-offer">
+          <div className="card p-5 sm:p-6 grid gap-3" style={{ background: 'var(--color-soft)' }}>
+            <p className="eyebrow" lang="ne">सँगै सिकौँ!</p>
+            <h2 id="live-class-offer" className="font-display text-2xl font-bold">Live Nepali classes for kids</h2>
+            <p className="muted text-sm">Small online groups for ages 6–9, one lesson per week. Try a free introductory class, then join four lessons for €30 per child.</p>
+            <div><Link href="/classes" className="btn btn-primary">Find out more <ArrowRight size={16} /></Link></div>
+          </div>
         </section>
 
         <section className="landing-section">

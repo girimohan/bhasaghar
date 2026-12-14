@@ -12,6 +12,7 @@ export function SiteFooter({ base = '/learn' }: {
     { label: 'Explore Nepal', href: `${base}/nepal` },
   ]
   const site = [
+    { label: 'Live classes', href: '/classes' },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
     { label: 'Privacy', href: '/privacy' },
@@ -25,7 +26,7 @@ export function SiteFooter({ base = '/learn' }: {
             <span>BhasaGhar</span>
           </Link>
           <p className="muted text-sm">
-            Helping Nepali children around the world read, write and love their language, free.
+            Helping Nepali children around the world read, write and love their language with free practice and optional live classes.
           </p>
         </div>
         <nav aria-label="Tools">

@@ -37,6 +37,19 @@ export default function PrivacyPage() {
         <Link href="/contact">contact form</Link> are emailed to us so we can reply. They are not saved on the website.
       </p>
 
+      <h2>Live class trial requests</h2>
+      <p>
+        A parent or guardian may request an introductory class without making an account. We ask for the adult&apos;s
+        name and email address, the child&apos;s age group and Nepali level, the family&apos;s time zone and preferred lesson time.
+        We do not request the child&apos;s name, date of birth or photo. The request is emailed securely to the BhasaGhar
+        inbox using our email service, just like the contact form. We use it only to respond and arrange classes.
+        You can <Link href="/contact">contact us</Link> to withdraw your request or ask us to delete the information.
+      </p>
+      <p>
+        Live classes take place through Google Meet. The link is sent privately to the parent or guardian.
+        We do not record classes.
+      </p>
+
       <h2>Who helps us run BhasaGhar</h2>
       <p>
         The website runs on Vercel, accounts are stored in a Neon database, and emails are sent by Brevo.
