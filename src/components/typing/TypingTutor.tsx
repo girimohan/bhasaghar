@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { RotateCcw, ArrowRight, Keyboard as KeyboardIcon } from 'lucide-react'
 import { LEVELS, hintFor, type Level } from '@/lib/typing/levels'
 import { Keyboard, fingerHint } from './Keyboard'
+import { recordActivity } from '@/lib/engage/progress'
 
 const STORAGE_KEY = 'bhasaghar.typing.v1'
 
@@ -88,6 +89,7 @@ export function TypingTutor() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(updated)) } catch { /* storage unavailable */ }
         return updated
       })
+      recordActivity({ id: `typing:${passage.id}`, kind: 'typing', stars: earned, title: 'Typing exercise done' })
     }
   }
 
