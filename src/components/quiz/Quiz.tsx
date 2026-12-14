@@ -1,5 +1,7 @@
 'use client'
 
+import { useMobileReveal } from '@/lib/useMobileReveal'
+
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, RotateCcw, X } from 'lucide-react'
 import {
@@ -71,6 +73,7 @@ const CHEERS = [
 export type QuizProps = { questions?: Question[]; topics?: QuizTopic[]; levels?: QuizLevel[]; storageKey?: string }
 
 export function Quiz({ questions = QUESTIONS, topics: topicList = QUIZ_TOPICS, levels = QUIZ_LEVELS, storageKey = STORAGE_KEY }: QuizProps = {}) {
+  const reveal = useMobileReveal()
   const [saved, setSaved] = useState<Saved>({ results: {}, stars: {} })
   const [levelId, setLevelId] = useState<LevelId>('primary')
   const [topic, setTopic] = useState<Topic>('all')
@@ -99,6 +102,7 @@ export function Quiz({ questions = QUESTIONS, topics: topicList = QUIZ_TOPICS, l
     const next = { ...saved, level: id }
     setSaved(next)
     store(storageKey, next)
+    reveal('quiz-topics', { block: 'nearest' })
   }
 
   function start(nextMode: Mode) {
@@ -110,6 +114,7 @@ export function Quiz({ questions = QUESTIONS, topics: topicList = QUIZ_TOPICS, l
     setItems(shuffle(ordered.slice(0, SESSION_SIZE)).map(prepare))
     setIndex(0); setAnswers([]); setPlaced([])
     setPhase('run')
+    reveal('quiz-question', { focus: true })
   }
 
   const item = items[index] as Item | undefined
@@ -126,16 +131,17 @@ export function Quiz({ questions = QUESTIONS, topics: topicList = QUIZ_TOPICS, l
     if (!item || answers[index]) return
     const correct = given === rightAnswer(item.question)
     setAnswers(previous => [...previous, { given, correct }])
+    reveal('quiz-feedback', { block: 'nearest' })
     setSaved(previous => {
       const next = { ...previous, results: { ...previous.results, [item.question.id]: correct ? 1 as const : 0 as const } }
       store(storageKey, next)
       return next
     })
-  }, [item, answers, index, storageKey])
+  }, [item, answers, index, storageKey, reveal])
 
   const next = useCallback(() => {
     if (!answers[index]) return
-    if (index < items.length - 1) { setIndex(index + 1); setPlaced([]); return }
+    if (index < items.length - 1) { setIndex(index + 1); setPlaced([]); reveal('quiz-question', { focus: true }); return }
     const percent = Math.round((answers.filter(a => a.correct).length / items.length) * 100)
     if (mode === 'practice') {
       setSaved(previous => {
@@ -145,7 +151,8 @@ export function Quiz({ questions = QUESTIONS, topics: topicList = QUIZ_TOPICS, l
       })
     }
     setPhase('done')
-  }, [answers, index, items.length, mode, setKey, storageKey])
+    reveal('quiz-result', { focus: true })
+  }, [answers, index, items.length, mode, setKey, storageKey, reveal])
 
   // A finished round counts towards the daily streak, stars and badges.
   // GK question ids start with "gk-", which keeps the two quizzes' stars apart.
@@ -182,12 +189,14 @@ export function Quiz({ questions = QUESTIONS, topics: topicList = QUIZ_TOPICS, l
     return () => window.removeEventListener('keydown', onKey)
   }, [phase, item, answers, index, placed, next, submit])
 
+  function changeSet() { setPhase('pick'); reveal('quiz-picker', { focus: true }) }
+
   // ── Pick a level and a topic ──────────────────────────────
   if (phase === 'pick') {
     const topics = topicList.filter(t => levelQuestions.some(q => q.topic === t.id))
     const mastered = (qs: Question[]) => qs.filter(q => saved.results[q.id] === 1).length
     return (
-      <div className="space-y-8">
+      <div id="quiz-picker" data-mobile-reveal tabIndex={-1} className="space-y-8">
         <section className="space-y-3">
           <h2 className="section-title">Who is playing?</h2>
           <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Level">
@@ -211,14 +220,14 @@ export function Quiz({ questions = QUESTIONS, topics: topicList = QUIZ_TOPICS, l
           </div>
         </section>
 
-        <section className="space-y-3">
+        <section id="quiz-topics" data-mobile-reveal className="space-y-3">
           <h2 className="section-title">Topic</h2>
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Topic">
             {[{ id: 'all' as Topic, emoji: '🎲', title: 'Mixed' }, ...topics].map(t => {
               const qs = t.id === 'all' ? levelQuestions : levelQuestions.filter(q => q.topic === t.id)
               const stars = saved.stars[`${levelId}:${t.id}`] ?? 0
               return (
-                <button key={t.id} role="tab" aria-selected={topic === t.id} className={`chip ${topic === t.id ? 'chip-active' : ''}`} onClick={() => setTopic(t.id)}>
+                <button key={t.id} role="tab" aria-selected={topic === t.id} className={`chip ${topic === t.id ? 'chip-active' : ''}`} onClick={() => { setTopic(t.id); reveal('quiz-start', { block: 'nearest' }) }}>
                   <span aria-hidden="true" lang="ne">{t.emoji}</span>
                   <span>{t.title}</span>
                   <span className="chip-count">{mastered(qs)}/{qs.length}</span>
@@ -229,7 +238,7 @@ export function Quiz({ questions = QUESTIONS, topics: topicList = QUIZ_TOPICS, l
           </div>
         </section>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div id="quiz-start" data-mobile-reveal className="flex flex-wrap items-center gap-3">
           <button className="btn btn-primary" onClick={() => start('practice')}>
             Start {Math.min(SESSION_SIZE, pool.length)} questions <ArrowRight size={16} />
           </button>
@@ -261,7 +270,7 @@ export function Quiz({ questions = QUESTIONS, topics: topicList = QUIZ_TOPICS, l
     const missed = items.filter((_, i) => !answers[i]?.correct)
     return (
       <div className="space-y-6">
-        <div className="result animate-scaleIn" role="status">
+        <div id="quiz-result" data-mobile-reveal tabIndex={-1} className="result animate-scaleIn" role="status">
           <div className="result-stars" aria-label={`${earned} of 3 stars`}>
             {[1, 2, 3].map(n => <span key={n} className={n <= earned ? 'on' : ''}>★</span>)}
           </div>
@@ -270,7 +279,7 @@ export function Quiz({ questions = QUESTIONS, topics: topicList = QUIZ_TOPICS, l
           </p>
           <p className="muted">{score} of {items.length} right ({percent}%). Best streak: {bestStreak}.</p>
           <div className="flex flex-wrap justify-center gap-2 pt-2">
-            <button className="btn btn-secondary" onClick={() => setPhase('pick')}><ArrowLeft size={16} /> Change set</button>
+            <button className="btn btn-secondary" onClick={changeSet}><ArrowLeft size={16} /> Change set</button>
             {missed.length > 0 && <button className="btn btn-secondary" onClick={() => start('mistakes')}><RotateCcw size={16} /> Practise mistakes</button>}
             <button className="btn btn-primary" onClick={() => start('practice')}>Next {SESSION_SIZE} <ArrowRight size={16} /></button>
           </div>
@@ -306,11 +315,11 @@ export function Quiz({ questions = QUESTIONS, topics: topicList = QUIZ_TOPICS, l
   const placedWords = placed.map(key => item.tiles.find(t => t.key === key)!.word)
 
   return (
-    <div className={`space-y-5 ${big ? 'quiz-big' : ''}`}>
+    <div id="quiz-question" data-mobile-reveal tabIndex={-1} aria-label={`Question ${index + 1} of ${items.length}`} className={`space-y-5 ${big ? 'quiz-big' : ''}`}>
       <div className="flex flex-wrap items-center gap-2">
         <span className="chip"><span aria-hidden="true">{level.emoji}</span> {level.title}</span>
         <span className="chip">{mode === 'mistakes' ? 'Mistakes' : topic === 'all' ? 'Mixed' : topicList.find(t => t.id === topic)?.title}</span>
-        <button className="btn btn-ghost btn-sm ml-auto" onClick={() => setPhase('pick')}><X size={16} /> Stop</button>
+        <button className="btn btn-ghost btn-sm ml-auto" onClick={changeSet}><X size={16} /> Stop</button>
       </div>
 
       <div className="trail" aria-hidden="true">
@@ -367,7 +376,7 @@ export function Quiz({ questions = QUESTIONS, topics: topicList = QUIZ_TOPICS, l
       </div>
 
       {answer && (
-        <div className={`quiz-feedback animate-fadeIn ${answer.correct ? 'ok' : 'no'}`} role="status">
+        <div id="quiz-feedback" data-mobile-reveal className={`quiz-feedback animate-fadeIn ${answer.correct ? 'ok' : 'no'}`} role="status">
           <div className="flex-1 space-y-1">
             <p className="font-semibold">
               {answer.correct

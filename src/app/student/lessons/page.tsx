@@ -1,10 +1,13 @@
 'use client'
 
+import { useMobileReveal } from '@/lib/useMobileReveal'
+
 import { Fragment, useState } from 'react'
 import { AccountData } from '@/components/AccountData'
 import { finishLesson, getLessons } from '@/lib/actions'
 
 export default function LessonsPage() {
+  const reveal = useMobileReveal()
   const [revision, refresh] = useState(0)
   const [pending, setPending] = useState('')
   const [message, setMessage] = useState('')
@@ -20,7 +23,7 @@ export default function LessonsPage() {
       <Fragment key={lesson.id}>
       {lesson.level && lesson.level !== lessons[index - 1]?.level && <h2 className="font-display text-2xl pt-4 capitalize">{lesson.level} lessons</h2>}
       {lesson.unit_id !== lessons[index - 1]?.unit_id && <header className="pt-4"><p className="text-sm">{lesson.course_title}</p><h3 className="font-display text-xl">{lesson.unit_title}</h3></header>}
-      <details className="card p-5"><summary className="cursor-pointer font-bold">{lesson.title_en} · <span lang="ne" className="nepali-text">{lesson.title_ne}</span> {lesson.completed && '✓'}</summary>
+      <details id={`lesson-${lesson.id}`} data-mobile-reveal className="card p-4 sm:p-5" onToggle={event => { if (event.currentTarget.open) reveal(`lesson-${lesson.id}`, { block: 'start' }) }}><summary className="cursor-pointer font-bold">{lesson.title_en} · <span lang="ne" className="nepali-text">{lesson.title_ne}</span> {lesson.completed && '✓'}</summary>
         <p className="my-4">{lesson.description}</p>
         {(lesson.learning_goals as string[] | null)?.map(goal => <p key={goal} className="mb-4">{goal}</p>)}
         <button className="btn btn-primary" disabled={Boolean(pending) || lesson.completed} onClick={() => complete(lesson.id)}>

@@ -1,5 +1,7 @@
 'use client'
 
+import { useMobileReveal } from '@/lib/useMobileReveal'
+
 import { useState } from 'react'
 
 const CULTURAL_CONTENT = [
@@ -123,6 +125,7 @@ const TYPE_ICONS: Record<string, string> = {
 const TYPES = ['all', 'festival', 'food', 'proverb', 'story', 'tradition']
 
 export default function CulturePage() {
+  const reveal = useMobileReveal()
   const [activeType, setActiveType] = useState('all')
   const [selected, setSelected] = useState<string | null>(null)
 
@@ -131,9 +134,9 @@ export default function CulturePage() {
 
   if (detail) {
     return (
-      <div className="p-6 max-w-3xl mx-auto">
+      <div id="culture-detail" data-mobile-reveal tabIndex={-1} className="p-4 sm:p-6 max-w-3xl mx-auto">
         <button
-          onClick={() => setSelected(null)}
+          onClick={() => { setSelected(null); reveal(`culture-item-${detail.id}`, { focus: true, block: 'nearest' }) }}
           className="flex items-center gap-2 text-sm mb-6 hover:opacity-70 transition-opacity"
           style={{ color: 'var(--color-text-muted)' }}
         >
@@ -142,7 +145,7 @@ export default function CulturePage() {
 
         <div className="card overflow-hidden">
           {/* Header */}
-          <div className="p-8" style={{ background: `linear-gradient(135deg, ${detail.color}12, ${detail.color}06)` }}>
+          <div className="p-4 sm:p-8" style={{ background: `linear-gradient(135deg, ${detail.color}12, ${detail.color}06)` }}>
             <div className="text-5xl mb-4">{detail.emoji}</div>
             <div className="nepali-text text-3xl font-bold mb-2" style={{ color: detail.color }}>{detail.title_ne}</div>
             <h1 className="font-display text-2xl font-bold mb-3" style={{ color: 'var(--color-text)' }}>{detail.title_en}</h1>
@@ -155,7 +158,7 @@ export default function CulturePage() {
             </div>
           </div>
 
-          <div className="p-8 space-y-8">
+          <div className="p-4 sm:p-8 space-y-8">
             {/* Main content */}
             <p className="text-base leading-relaxed" style={{ color: 'var(--color-text)' }}>{detail.summary}</p>
 
@@ -201,7 +204,7 @@ export default function CulturePage() {
   }
 
   return (
-    <div className="p-6 max-w-5xl mx-auto space-y-6">
+    <div className="p-4 sm:p-6 max-w-5xl mx-auto space-y-6">
       {/* Header */}
       <div>
         <div className="badge-pill badge-pill-crimson inline-flex mb-2 text-xs">संस्कृति</div>
@@ -243,7 +246,7 @@ export default function CulturePage() {
         {TYPES.map(type => (
           <button
             key={type}
-            onClick={() => setActiveType(type)}
+            onClick={() => { setActiveType(type); reveal('culture-results', { block: 'nearest' }) }}
             className="badge-pill text-xs capitalize transition-all"
             style={{
               background: activeType === type ? 'var(--color-brand)' : 'white',
@@ -259,11 +262,12 @@ export default function CulturePage() {
       </div>
 
       {/* Content grid */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 stagger-children">
+      <div id="culture-results" data-mobile-reveal className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 stagger-children">
         {filtered.map(item => (
           <button
             key={item.id}
-            onClick={() => setSelected(item.id)}
+            id={`culture-item-${item.id}`} data-mobile-reveal
+            onClick={() => { setSelected(item.id); reveal('culture-detail', { focus: true }) }}
             className="card p-0 overflow-hidden text-left group cursor-pointer"
             style={{ transition: 'all 0.2s ease' }}
           >

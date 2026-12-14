@@ -44,7 +44,7 @@ export function AppShell({ groups, root, footer, toolsBase = '/learn', children 
             const Icon = item.icon
             const active = isActive(item.href)
             return (
-              <Link key={item.href} href={item.href} className={`side-link ${active ? 'active' : ''}`} aria-current={active ? 'page' : undefined}>
+              <Link key={item.href} href={item.href} scroll onClick={() => { setOpen(false); if (pathname === item.href && window.matchMedia('(max-width: 1023px)').matches) window.scrollTo({ top: 0, behavior: 'instant' }) }} className={`side-link ${active ? 'active' : ''}`} aria-current={active ? 'page' : undefined}>
                 <Icon size={17} strokeWidth={1.75} />
                 <span>{item.label}</span>
                 {item.badge && <span className="side-badge">{item.badge}</span>}

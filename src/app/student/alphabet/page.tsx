@@ -1,5 +1,7 @@
 'use client'
 
+import { useMobileReveal } from '@/lib/useMobileReveal'
+
 import { useState, useMemo } from 'react'
 import { Pronunciation } from '@/components/Pronunciation'
 import { Search, Volume2, ChevronRight, CheckCircle, X } from 'lucide-react'
@@ -16,7 +18,7 @@ const TABS: { key: TabKey; label: string; labelNe: string; data: CharData[] }[] 
 function CharDetailPanel({ char, onClose, learned, onLearn }: { char: CharData; onClose: () => void; learned: boolean; onLearn: () => void }) {
   const [typed, setTyped] = useState('')
   return (
-    <div className="animate-scaleIn card p-6 relative">
+    <div id="alphabet-detail" data-mobile-reveal tabIndex={-1} className="animate-scaleIn card p-4 sm:p-6 relative">
       <button
         aria-label="Close character details"
         onClick={onClose}
@@ -26,7 +28,7 @@ function CharDetailPanel({ char, onClose, learned, onLearn }: { char: CharData; 
         <X size={18} />
       </button>
 
-      <div className="flex items-start gap-5 flex-wrap">
+      <div className="flex flex-col sm:flex-row items-start gap-5">
         {/* Big character */}
         <div
           className="w-24 h-24 rounded-3xl flex items-center justify-center flex-shrink-0"
@@ -37,8 +39,8 @@ function CharDetailPanel({ char, onClose, learned, onLearn }: { char: CharData; 
           </span>
         </div>
 
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-3 mb-1">
+        <div className="flex-1 min-w-0 w-full">
+          <div className="flex flex-wrap items-center gap-3 mb-1 pr-6">
             <h2 className="font-display text-2xl font-bold" style={{ color: 'var(--color-text)' }}>
               {char.char}
             </h2>
@@ -79,8 +81,8 @@ function CharDetailPanel({ char, onClose, learned, onLearn }: { char: CharData; 
         </div>
       </div>
 
-      <div className="mt-4 flex items-center gap-3">
-        <label className="text-sm">Type the letter <input value={typed} onChange={event => setTyped(event.target.value)} aria-label="Practise typing the selected letter" className="input nepali-text" lang="ne" autoComplete="off" /></label>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <label className="text-sm w-full sm:w-auto">Type the letter <input value={typed} onChange={event => setTyped(event.target.value)} aria-label="Practise typing the selected letter" className="input nepali-text" lang="ne" autoComplete="off" /></label>
         <span role="status">{typed && (typed.trim().normalize() === char.char.normalize() ? 'Correct!' : 'Keep practising. Match the character above.')}</span>
         <button className="btn btn-secondary text-sm" disabled={learned} onClick={onLearn}>
           <CheckCircle size={15} />
@@ -92,6 +94,7 @@ function CharDetailPanel({ char, onClose, learned, onLearn }: { char: CharData; 
 }
 
 export default function AlphabetPage() {
+  const reveal = useMobileReveal()
   const [activeTab, setActiveTab] = useState<TabKey>('vowels')
   const [selected, setSelected] = useState<CharData | null>(null)
   const [search, setSearch] = useState('')
@@ -123,7 +126,7 @@ export default function AlphabetPage() {
   const totalCount = currentData.length
 
   return (
-    <div className="p-6 max-w-5xl mx-auto space-y-6">
+    <div className="p-4 sm:p-6 max-w-5xl mx-auto space-y-6">
       {/* Header */}
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
@@ -152,7 +155,7 @@ export default function AlphabetPage() {
           {TABS.map(tab => (
             <button
               key={tab.key}
-              onClick={() => { setActiveTab(tab.key); setSelected(null); setSearch('') }}
+              onClick={() => { setActiveTab(tab.key); setSelected(null); setSearch(''); reveal('alphabet-results', { block: 'nearest' }) }}
               className="px-4 py-2 rounded-lg text-sm font-semibold transition-all"
               style={{
                 background: activeTab === tab.key ? 'white' : 'transparent',
@@ -181,10 +184,11 @@ export default function AlphabetPage() {
 
       {/* Detail panel */}
       {selected && (
-        <CharDetailPanel key={selected.char} learned={learnedSet.has(selected.char)} onLearn={() => setLearned(previous => new Set(previous).add(selected.char))} char={selected} onClose={() => setSelected(null)} />
+        <CharDetailPanel key={selected.char} learned={learnedSet.has(selected.char)} onLearn={() => setLearned(previous => new Set(previous).add(selected.char))} char={selected} onClose={() => { setSelected(null); reveal(`alphabet-letter-${selected.char}`, { block: 'nearest', focus: true }) }} />
       )}
 
       {/* Character grid — grouped */}
+      <div id="alphabet-results" data-mobile-reveal className="space-y-6">
       {Object.entries(grouped).map(([group, chars]) => (
         <div key={group}>
           <div className="flex items-center gap-3 mb-3">
@@ -195,14 +199,16 @@ export default function AlphabetPage() {
             </span>
           </div>
 
-          <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-11 gap-2.5">
+          <div className="grid grid-cols-4 min-[400px]:grid-cols-5 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-11 gap-2.5">
             {chars.map((c, i) => {
               const learned = learnedSet.has(c.char)
               const isSelected = selected?.char === c.char
               return (
                 <button
                   key={i}
-                  onClick={() => setSelected(isSelected ? null : c)}
+                  id={`alphabet-letter-${c.char}`} data-mobile-reveal
+                  aria-expanded={isSelected}
+                  onClick={() => { setSelected(isSelected ? null : c); if (!isSelected) reveal('alphabet-detail', { focus: true }) }}
                   className="alphabet-card"
                   style={{
                     borderColor: isSelected
@@ -241,6 +247,8 @@ export default function AlphabetPage() {
           <p style={{ color: 'var(--color-text-muted)' }}>No characters found for &ldquo;{search}&rdquo;</p>
         </div>
       )}
+
+      </div>
 
       {/* Pronunciation guide */}
       <div

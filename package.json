@@ -10,7 +10,8 @@
     "db:migrate": "node scripts/migrate.mjs",
     "reset-link": "node scripts/reset-link.mjs",
     "typecheck": "tsc --noEmit",
-    "test:live-classes": "node --experimental-strip-types --test tests/live-classes.test.mjs"
+    "test:live-classes": "node --experimental-strip-types --test tests/live-classes.test.mjs",
+    "test:mobile-reveal": "node --experimental-strip-types --test tests/mobile-reveal.test.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.2",
