@@ -5,12 +5,14 @@ import { ArrowRight } from 'lucide-react'
 import { AccountData } from '@/components/AccountData'
 import { useAccount } from '@/components/PortalAccess'
 import { getLearnerStats } from '@/lib/actions'
+import { TodayPanel } from '@/components/engage/TodayPanel'
 
 const CHAPTERS = [
   ['lessons', 'पाठ', 'Lessons', 'Read a short lesson and complete its practice prompt.'],
   ['alphabet', 'वर्णमाला', 'Alphabet', 'Explore letters, sounds and example words.'],
   ['vocabulary', 'शब्दकोश', 'Vocabulary', 'Practise everyday words with flashcards.'],
   ['culture', 'संस्कृति', 'Culture', 'Discover festivals, food and traditions.'],
+  ['nepal', 'नेपाल', 'Explore Nepal', 'Anthem, map, history and heroes, with games.'],
 ]
 
 const TOOLS = [
@@ -29,6 +31,8 @@ export default function StudentDashboard() {
         <h1>Namaste, {profile.display_name || profile.full_name}</h1>
         <AccountData load={getLearnerStats}>{stats => <p className="muted">{stats.total_xp} XP · {stats.current_streak} day streak</p>}</AccountData>
       </header>
+
+      <TodayPanel />
 
       <section className="space-y-3">
         <h2 className="section-title">Chapters</h2>

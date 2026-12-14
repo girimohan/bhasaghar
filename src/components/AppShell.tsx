@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X, type LucideIcon } from 'lucide-react'
+import { StreakPill } from '@/components/engage/TodayPanel'
 
 export type NavItem = { icon: LucideIcon; label: string; href: string; badge?: string }
 export type NavGroup = { title: string; items: NavItem[] }
@@ -55,7 +56,7 @@ export function AppShell({ groups, root, footer, children }: {
   return (
     <div className="shell">
       <aside className="shell-side">
-        <div className="shell-brand"><Brand /></div>
+        <div className="shell-brand"><Brand /><StreakPill /></div>
         {nav}
         {footer && <div className="shell-foot">{footer}</div>}
       </aside>
