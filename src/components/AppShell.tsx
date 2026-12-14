@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X, type LucideIcon } from 'lucide-react'
 import { StreakPill } from '@/components/engage/TodayPanel'
+import { SiteFooter } from '@/components/SiteFooter'
 
 export type NavItem = { icon: LucideIcon; label: string; href: string; badge?: string }
 export type NavGroup = { title: string; items: NavItem[] }
@@ -19,8 +20,10 @@ function Brand() {
 }
 
 /** Minimal app frame: a grouped sidebar on desktop, a slide-over menu on phones. */
-export function AppShell({ groups, root, footer, children }: {
+export function AppShell({ groups, root, footer, toolsBase = '/learn', children }: {
   groups: NavGroup[]
+  /** Where the site footer's tool links point. */
+  toolsBase?: '/learn' | '/student'
   /** The section's home route, which is active only on an exact match. */
   root: string
   footer?: React.ReactNode
@@ -76,7 +79,10 @@ export function AppShell({ groups, root, footer, children }: {
         </div>
       )}
 
-      <main className="shell-main">{children}</main>
+      <main className="shell-main">
+        {children}
+        <SiteFooter base={toolsBase} />
+      </main>
     </div>
   )
 }

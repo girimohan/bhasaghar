@@ -3,6 +3,7 @@
 import { after } from 'next/server'
 import { headers } from 'next/headers'
 import { asAccount, db } from './server/db'
+import { deliverContactMessage } from './server/contact'
 import { createResetLink, prepareReset, sendResetEmail, redeemResetToken } from './server/passwordReset'
 import { checkPassword, currentUserId, endOtherSessions, endSession, hashPassword, startSession } from './server/session'
 import type { Profile } from './types/database'
@@ -87,6 +88,25 @@ export async function requestPasswordReset(email: string): Promise<Result> {
     })
   }
   return { ok: true, value: null }
+}
+
+/** Emails a contact form message to the site owner. The owner's address never reaches the browser. */
+export async function sendContactMessage(input: { name: string; email: string; message: string; website: string; startedAt: number }): Promise<Result> {
+  const h = await headers()
+  const ip = h.get('x-real-ip') || h.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
+  const outcome = await deliverContactMessage({
+    name: String(input?.name ?? ''),
+    email: String(input?.email ?? ''),
+    message: String(input?.message ?? ''),
+    website: String(input?.website ?? ''),
+    startedAt: Number(input?.startedAt),
+  }, ip)
+  switch (outcome) {
+    case 'sent': return { ok: true, value: null }
+    case 'invalid': return { ok: false, error: 'Please add your name, a valid email and a message of at least 10 characters.' }
+    case 'limited': return { ok: false, error: 'We have received a lot of messages just now. Please try again in an hour.' }
+    default: return { ok: false, error: 'Sorry, your message could not be sent. Please try again later.' }
+  }
 }
 
 /** Sets a new password with a reset link's token. The person then signs in with it. */
