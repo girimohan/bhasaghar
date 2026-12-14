@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { isPublicSeoPath, publicMetadata } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { NepalSection } from '@/components/nepal/NepalPages'
 import { NEPAL_SECTIONS } from '@/lib/nepal/sections'
@@ -11,7 +12,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { section } = await params
-  return { title: NEPAL_SECTIONS.find(s => s.slug === section)?.title ?? 'Explore Nepal' }
+  const path = '/learn/nepal/' + section
+  return NEPAL_SECTIONS.some(s => s.slug === section) && isPublicSeoPath(path)
+    ? publicMetadata(path)
+    : { title: 'Page not found', robots: { index: false, follow: false } }
 }
 
 export default async function NepalSectionPage({ params }: Params) {

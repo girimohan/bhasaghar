@@ -1,7 +1,7 @@
-import type { Metadata } from 'next'
+import { publicMetadata } from '@/lib/seo'
 import { GkQuizPage } from '@/components/quiz/GkQuizPage'
 
-export const metadata: Metadata = { title: 'Nepal GK quiz' }
+export const metadata = publicMetadata("/learn/gk")
 
 export default function LearnGkQuiz() {
   return <GkQuizPage />

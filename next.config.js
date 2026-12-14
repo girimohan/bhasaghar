@@ -8,6 +8,16 @@ module.exports = phase => {
   }
   return {
     poweredByHeader: false,
+    // These routes are account utilities (not public educational content).
+    // Keep them crawlable so search engines can read the noindex response header;
+    // all existing authentication and authorization checks still apply.
+    async headers() {
+      const accountRoutes = ['/admin/:path*', '/student/:path*', '/parent/:path*', '/teacher/:path*',
+        '/login', '/register', '/forgot-password', '/reset-password', '/set-password', '/api/:path*']
+      return accountRoutes.map(source => ({
+        source, headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      }))
+    },
     // The GK quiz first lived at /learn/quiz?quiz=gk: keep those links working.
     async redirects() {
       return ['learn', 'student'].map(area => ({

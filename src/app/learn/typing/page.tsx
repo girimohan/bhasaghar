@@ -1,7 +1,7 @@
-import type { Metadata } from 'next'
+import { publicMetadata } from '@/lib/seo'
 import { TypingPage } from '@/components/typing/TypingPage'
 
-export const metadata: Metadata = { title: 'Typing tutor' }
+export const metadata = publicMetadata("/learn/typing")
 
 export default function LearnTyping() {
   return <TypingPage />
