@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint src --ext .ts,.tsx",
     "db:migrate": "node scripts/migrate.mjs",
+    "reset-link": "node scripts/reset-link.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
