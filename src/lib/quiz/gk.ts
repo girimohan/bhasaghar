@@ -9,11 +9,18 @@ import { GK_LITTLE } from './gk-little'
 import { GK_PRIMARY } from './gk-primary'
 import { GK_JUNIOR } from './gk-junior'
 import { GK_SENIOR } from './gk-senior'
+import { GK_LITTLE_2 } from './gk-little-2'
+import { GK_PRIMARY_2 } from './gk-primary-2'
+import { GK_JUNIOR_2 } from './gk-junior-2'
+import { GK_SENIOR_2 } from './gk-senior-2'
 import type { QuizLevel, QuizTopic } from './levels'
 import { QUIZ_LEVELS } from './levels'
 import type { Question } from './types'
 
-export const GK_QUESTIONS: Question[] = [...GK_LITTLE, ...GK_PRIMARY, ...GK_JUNIOR, ...GK_SENIOR]
+export const GK_QUESTIONS: Question[] = [
+  ...GK_LITTLE, ...GK_LITTLE_2, ...GK_PRIMARY, ...GK_PRIMARY_2,
+  ...GK_JUNIOR, ...GK_JUNIOR_2, ...GK_SENIOR, ...GK_SENIOR_2,
+]
 
 export const GK_TOPICS: QuizTopic[] = [
   { id: 'symbols', emoji: '🇳🇵', title: 'National symbols' },
