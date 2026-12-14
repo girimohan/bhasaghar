@@ -1,10 +1,7 @@
-import type { Metadata } from 'next'
+import { publicMetadata } from '@/lib/seo'
 import { ContactForm } from './ContactForm'
 
-export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Send the BhasaGhar team a message: ideas, mistakes you spotted, or questions about using it in class.',
-}
+export const metadata = publicMetadata("/contact")
 
 export default function ContactPage() {
   return (

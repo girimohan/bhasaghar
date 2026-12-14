@@ -1,7 +1,7 @@
-import type { Metadata } from 'next'
+import { publicMetadata } from '@/lib/seo'
 import VocabularyPage from '../../student/vocabulary/page'
 
-export const metadata: Metadata = { title: 'Vocabulary' }
+export const metadata = publicMetadata("/learn/vocabulary")
 
 export default function LearnVocabulary() {
   return <VocabularyPage />

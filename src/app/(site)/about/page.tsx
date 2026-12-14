@@ -1,10 +1,7 @@
-import type { Metadata } from 'next'
+import { publicMetadata } from '@/lib/seo'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
-  title: 'About',
-  description: 'BhasaGhar is a free place for Nepali children around the world to learn their language and about Nepal.',
-}
+export const metadata = publicMetadata("/about")
 
 export default function AboutPage() {
   return (

@@ -1,8 +1,19 @@
+import { publicMetadata, SITE_ORIGIN, SITE_NAME } from '@/lib/seo'
 import { BrandLink } from '@/components/Brand'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { CHAPTERS, TOOLS } from '@/lib/contents'
 import { SiteFooter } from '@/components/SiteFooter'
+
+export const metadata = publicMetadata("/")
+
+const siteStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  alternateName: 'भाषाघर',
+  url: SITE_ORIGIN + '/',
+}
 
 const ROLES = [
   { title: 'Students', detail: 'Follow the lessons, earn XP and keep a daily streak.', href: '/register?role=student' },
@@ -13,6 +24,7 @@ const ROLES = [
 export default function HomePage() {
   return (
     <div className="landing">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteStructuredData).replace(/</g, '\\u003c') }} />
       <header className="landing-nav">
         <BrandLink />
         <nav className="flex items-center gap-1 text-sm">
@@ -28,7 +40,7 @@ export default function HomePage() {
       <main>
         <section className="hero">
           <p className="eyebrow" lang="ne">भाषाघर</p>
-          <h1>Learn Nepali, <br className="hidden sm:block" />one letter at a time.</h1>
+          <h1>Learn Nepali online, <br className="hidden sm:block" />one letter at a time.</h1>
           <p className="hero-sub">
             Short lessons, an alphabet explorer, flashcards and a typing tutor
             for Nepali children growing up around the world.

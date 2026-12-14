@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from 'next'
+import { SITE_ORIGIN, SITE_NAME } from '@/lib/seo'
 import '@/styles/globals.css'
 import '@/styles/engage.css'
 import { Celebration } from '@/components/engage/Celebration'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: 'भाषाघर — BhasaGhar',
+    default: 'BhasaGhar (भाषाघर) — Learn Nepali Online',
     template: '%s | BhasaGhar',
   },
   description: 'Learn Nepali language and culture — designed for diaspora children around the world. Practise Devanagari, everyday words, greetings, and counting through short lessons.',
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    siteName: 'BhasaGhar',
+    siteName: SITE_NAME,
     title: 'BhasaGhar — Learn Nepali Online',
     description: 'Interactive Nepali language learning for diaspora children.',
   },

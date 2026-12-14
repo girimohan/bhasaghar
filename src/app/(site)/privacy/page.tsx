@@ -1,10 +1,7 @@
-import type { Metadata } from 'next'
+import { publicMetadata } from '@/lib/seo'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
-  title: 'Privacy',
-  description: 'What BhasaGhar keeps about you, where it is kept, and how to have it removed.',
-}
+export const metadata = publicMetadata("/privacy")
 
 export default function PrivacyPage() {
   return (

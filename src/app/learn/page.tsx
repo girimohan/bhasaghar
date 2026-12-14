@@ -1,14 +1,17 @@
+import { publicMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { CHAPTERS, TOOLS } from '@/lib/contents'
 import { TodayPanel } from '@/components/engage/TodayPanel'
+
+export const metadata = publicMetadata("/learn")
 
 export default function LearnOverview() {
   return (
     <div className="page">
       <header className="page-head">
         <p className="eyebrow" lang="ne">सुरु गरौँ</p>
-        <h1>Start exploring</h1>
+        <h1>Explore free Nepali learning tools</h1>
         <p className="muted">Everything here works without an account. Sign up to follow the lessons and keep your progress.</p>
       </header>
 
