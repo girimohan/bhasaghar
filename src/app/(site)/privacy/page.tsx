@@ -25,10 +25,11 @@ export default function PrivacyPage() {
       <h2>If you make an account</h2>
       <ul>
         <li>We keep your name, your email address, and whether you are a student, parent or teacher.</li>
-        <li>Your password is stored scrambled (hashed), so nobody, not even us, can read it.</li>
+        <li>If you choose an email and password, the password is stored scrambled (hashed), so nobody, not even us, can read it.</li>
+        <li>If you choose Google sign-in, Google shares your verified email, display name and unique account identifier to create or sign in to your BhasaGhar account. We do not request access to your Gmail, Drive or other Google content, and we do not store Google access tokens or passwords.</li>
         <li>For students, we keep lesson progress, XP, streaks and flashcard reviews so you can carry on where you left off.</li>
         <li>If a parent or teacher is linked to a student, they can see that student&apos;s progress.</li>
-        <li>When you sign in, we set one cookie that keeps you signed in. We do not use advertising or tracking cookies.</li>
+        <li>When you sign in, we set a cookie that keeps you signed in. Google sign-in also uses a short-lived cookie to protect the sign-in process. We do not use advertising or tracking cookies.</li>
       </ul>
 
       <h2>Emails</h2>

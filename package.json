@@ -11,7 +11,8 @@
     "reset-link": "node scripts/reset-link.mjs",
     "typecheck": "tsc --noEmit",
     "test:live-classes": "node --experimental-strip-types --test tests/live-classes.test.mjs",
-    "test:mobile-reveal": "node --experimental-strip-types --test tests/mobile-reveal.test.mjs"
+    "test:mobile-reveal": "node --experimental-strip-types --test tests/mobile-reveal.test.mjs",
+    "test:google-auth": "node --experimental-strip-types --test tests/google-auth.test.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.2",
