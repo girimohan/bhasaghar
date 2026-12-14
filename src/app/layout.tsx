@@ -1,15 +1,23 @@
 import type { Metadata, Viewport } from 'next'
-import { DM_Sans, DM_Mono, Noto_Serif_Devanagari } from 'next/font/google'
+import localFont from 'next/font/local'
 import '@/styles/globals.css'
 import '@/styles/engage.css'
 import { Celebration } from '@/components/engage/Celebration'
 import { SHARE_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/seo/site'
 
-// Fonts are served from the site itself with fallbacks sized to match, so text shows at once
-// and does not jump when the font arrives.
-const sans = DM_Sans({ subsets: ['latin'], weight: ['300', '400', '500', '600'], variable: '--ff-sans', display: 'swap' })
-const deva = Noto_Serif_Devanagari({ subsets: ['devanagari'], weight: ['400', '600', '700'], variable: '--ff-deva', display: 'swap' })
-const mono = DM_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--ff-mono', display: 'swap', preload: false })
+// Fonts are served from the site itself (files in src/fonts) with fallbacks sized to match, so
+// text shows at once, does not jump when the font arrives, and builds never wait on Google Fonts.
+const sans = localFont({ src: '../fonts/DMSans-latin-var.woff2', weight: '300 600', variable: '--ff-sans', display: 'swap' })
+const deva = localFont({ src: '../fonts/NotoSerifDevanagari-deva-var.woff2', weight: '400 700', variable: '--ff-deva', display: 'swap', fallback: ['serif'] })
+const mono = localFont({
+  src: [
+    { path: '../fonts/DMMono-400-latin.woff2', weight: '400' },
+    { path: '../fonts/DMMono-500-latin.woff2', weight: '500' },
+  ],
+  variable: '--ff-mono',
+  display: 'swap',
+  preload: false,
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
