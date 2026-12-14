@@ -68,6 +68,7 @@ export const PUBLIC_PATHS: { path: string; priority: number }[] = [
   { path: '/learn/gk', priority: 0.8 },
   { path: '/learn/nepal', priority: 0.8 },
   // The Nepal sections are added from NEPAL_SECTIONS in sitemap.ts.
+  { path: '/classes', priority: 0.7 },
   { path: '/about', priority: 0.5 },
   { path: '/contact', priority: 0.4 },
   { path: '/privacy', priority: 0.3 },

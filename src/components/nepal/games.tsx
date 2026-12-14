@@ -1,5 +1,7 @@
 'use client'
 
+import { useMobileReveal } from '@/lib/useMobileReveal'
+
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { ArrowRight, RotateCcw } from 'lucide-react'
@@ -45,7 +47,7 @@ function Result({ id, title, right, total, stars, onAgain, onDone }: {
 }) {
   const best = useBest(id)
   return (
-    <div className="result">
+    <div id={`game-${id}`} data-mobile-reveal tabIndex={-1} className="result" role="status">
       <StarRow stars={stars} size="lg" />
       <p className="text-lg font-semibold">{title}</p>
       <p className="muted">{right} of {total} right{best > stars ? ` · your best is ${best} stars` : ''}</p>
@@ -65,6 +67,7 @@ export type MiniQuestion = { prompt: React.ReactNode; options: string[]; answer:
 export function MiniQuiz({ id, kind = 'nepal', title, make, onDone }: {
   id: string; kind?: string; title: string; make: () => MiniQuestion[]; onDone?: () => void
 }) {
+  const reveal = useMobileReveal()
   const [round, setRound] = useState(0)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const questions = useMemo(() => make().map(q => ({ ...q, options: shuffle(q.options) })), [round])
@@ -77,16 +80,18 @@ export function MiniQuiz({ id, kind = 'nepal', title, make, onDone }: {
   const choose = useCallback((option: string) => {
     if (chosen) return
     setChosen(option)
+    reveal(`game-feedback-${id}`, { block: 'nearest' })
     if (option === q.answer) setRight(r => r + 1)
-  }, [chosen, q])
+  }, [chosen, q, id, reveal])
 
   const next = useCallback(() => {
     if (!chosen) return
-    if (index + 1 < questions.length) { setIndex(index + 1); setChosen(null); return }
+    if (index + 1 < questions.length) { setIndex(index + 1); setChosen(null); reveal(`game-${id}`, { focus: true }); return }
     const stars = starsFromScore(right, questions.length)
     setDone(stars)
+    reveal(`game-${id}`, { focus: true })
     recordActivity({ id, kind, stars, title })
-  }, [chosen, index, questions.length, right, id, kind, title])
+  }, [chosen, index, questions.length, right, id, kind, title, reveal])
 
   useEffect(() => {
     if (done !== null) return
@@ -100,12 +105,12 @@ export function MiniQuiz({ id, kind = 'nepal', title, make, onDone }: {
     return () => window.removeEventListener('keydown', onKey)
   }, [q, choose, next, done])
 
-  function again() { setRound(r => r + 1); setIndex(0); setChosen(null); setRight(0); setDone(null) }
+  function again() { setRound(r => r + 1); setIndex(0); setChosen(null); setRight(0); setDone(null); reveal(`game-${id}`, { focus: true }) }
 
   if (done !== null) return <Result id={id} title={title} right={right} total={questions.length} stars={done} onAgain={again} onDone={onDone} />
 
   return (
-    <div className="quiz-card">
+    <div id={`game-${id}`} data-mobile-reveal tabIndex={-1} className="quiz-card">
       <div className="game-progress"><span style={{ width: `${(index / questions.length) * 100}%` }} /></div>
       <p className="text-xs muted">Question {index + 1} of {questions.length}</p>
       <div className="quiz-prompt">{q.prompt}</div>
@@ -121,7 +126,7 @@ export function MiniQuiz({ id, kind = 'nepal', title, make, onDone }: {
         })}
       </div>
       {chosen && (
-        <div className={`quiz-feedback ${chosen === q.answer ? 'ok' : 'no'}`}>
+        <div id={`game-feedback-${id}`} data-mobile-reveal className={`quiz-feedback ${chosen === q.answer ? 'ok' : 'no'}`}>
           <div className="flex-1">
             <strong>{chosen === q.answer ? 'Correct!' : `It was: ${q.answer}`}</strong>
             {q.explain && <div className="text-sm mt-1">{q.explain}</div>}
@@ -143,6 +148,7 @@ export type Pair = { left: string; right: string; leftNe?: boolean; rightNe?: bo
 export function MatchGame({ id, kind = 'nepal', title, make, leftLabel, rightLabel, onDone }: {
   id: string; kind?: string; title: string; make: () => Pair[]; leftLabel: string; rightLabel: string; onDone?: () => void
 }) {
+  const reveal = useMobileReveal()
   const [round, setRound] = useState(0)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const pairs = useMemo(() => make(), [round])
@@ -163,6 +169,7 @@ export function MatchGame({ id, kind = 'nepal', title, make, leftLabel, rightLab
       if (next.size === pairs.length) {
         const earned = mistakes <= 1 ? 3 : mistakes <= 3 ? 2 : 1
         setStars(earned)
+        reveal(`game-${id}`, { focus: true })
         recordActivity({ id, kind, stars: earned, title })
       }
     } else {
@@ -172,13 +179,13 @@ export function MatchGame({ id, kind = 'nepal', title, make, leftLabel, rightLab
     }
   }
 
-  function again() { setRound(r => r + 1); setSelected(null); setMatched(new Set()); setMistakes(0); setStars(null) }
+  function again() { setRound(r => r + 1); setSelected(null); setMatched(new Set()); setMistakes(0); setStars(null); reveal(`game-${id}`, { focus: true }) }
 
   if (stars !== null) return <Result id={id} title={title} right={Math.max(0, pairs.length - mistakes)} total={pairs.length} stars={stars} onAgain={again} onDone={onDone} />
 
   const doneRights = new Set([...matched].map(i => pairs[i].right))
   return (
-    <div className="quiz-card">
+    <div id={`game-${id}`} data-mobile-reveal tabIndex={-1} className="quiz-card">
       <div className="flex items-center justify-between text-sm muted">
         <span>{matched.size} of {pairs.length} matched</span>
         <span>{mistakes} oops</span>
@@ -219,6 +226,7 @@ export function MatchGame({ id, kind = 'nepal', title, make, leftLabel, rightLab
 export function OrderGame({ id, kind = 'nepal', title, items, ne = false, onDone }: {
   id: string; kind?: string; title: string; items: string[]; ne?: boolean; onDone?: () => void
 }) {
+  const reveal = useMobileReveal()
   const [round, setRound] = useState(0)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const shuffled = useMemo(() => shuffle(items.map((text, index) => ({ text, index }))), [round, items])
@@ -234,6 +242,7 @@ export function OrderGame({ id, kind = 'nepal', title, items, ne = false, onDone
       if (next === items.length) {
         const earned = mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1
         setStars(earned)
+        reveal(`game-${id}`, { focus: true })
         recordActivity({ id, kind, stars: earned, title })
       }
     } else {
@@ -243,12 +252,12 @@ export function OrderGame({ id, kind = 'nepal', title, items, ne = false, onDone
     }
   }
 
-  function again() { setRound(r => r + 1); setPlaced(0); setMistakes(0); setStars(null) }
+  function again() { setRound(r => r + 1); setPlaced(0); setMistakes(0); setStars(null); reveal(`game-${id}`, { focus: true }) }
 
   if (stars !== null) return <Result id={id} title={title} right={Math.max(0, items.length - mistakes)} total={items.length} stars={stars} onAgain={again} onDone={onDone} />
 
   return (
-    <div className="quiz-card">
+    <div id={`game-${id}`} data-mobile-reveal tabIndex={-1} className="quiz-card">
       <ol className="order-done">
         {items.slice(0, placed).map((text, i) => <li key={i} lang={ne ? 'ne' : undefined}><span className="order-n">{i + 1}</span>{text}</li>)}
         {placed < items.length && <li className="order-next"><span className="order-n">{placed + 1}</span>Which comes next?</li>}
