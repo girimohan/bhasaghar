@@ -52,5 +52,8 @@ set local role anon;
 do $$ begin
   assert (select count(*)>0 from public.alphabet_characters);
   assert not has_table_privilege('anon','public.profiles','select');
+  assert not has_table_privilege('anon','auth.password_resets','select');
+  assert not has_table_privilege('authenticated','auth.password_resets','select');
+  assert not has_table_privilege('authenticated','auth.rate_limits','insert');
 end $$;
 rollback;

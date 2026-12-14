@@ -1,6 +1,9 @@
 'use server'
 
+import { after } from 'next/server'
+import { headers } from 'next/headers'
 import { asAccount, db } from './server/db'
+import { createResetLink, prepareReset, sendResetEmail, redeemResetToken } from './server/passwordReset'
 import { checkPassword, currentUserId, endOtherSessions, endSession, hashPassword, startSession } from './server/session'
 import type { Profile } from './types/database'
 
@@ -64,6 +67,34 @@ export async function changePassword(current: string, next: string): Promise<Res
   if (!email || (await checkPassword(email, String(current))) !== id) return { ok: false, error: 'Your current password is not correct.' }
   await db()`update auth.users set encrypted_password = ${await hashPassword(next)}, updated_at = now() where id = ${id}`
   await endOtherSessions(id)
+  return { ok: true, value: null }
+}
+
+/**
+ * Emails a password reset link. Answers the same way whether or not the account exists,
+ * and sends the email after the response so timing does not reveal it either.
+ */
+export async function requestPasswordReset(email: string): Promise<Result> {
+  const h = await headers()
+  const ip = h.get('x-real-ip') || h.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
+  const decision = await prepareReset(String(email), ip)
+  if (decision.status === 'limited') return { ok: false, error: 'Too many reset requests from this network. Please wait an hour and try again.' }
+  if (decision.status === 'send') {
+    const { to, userId } = decision
+    after(async () => {
+      try { await sendResetEmail(to, await createResetLink(userId)) }
+      catch (error) { console.error('[password reset] could not send:', error instanceof Error ? error.message : error) }
+    })
+  }
+  return { ok: true, value: null }
+}
+
+/** Sets a new password with a reset link's token. The person then signs in with it. */
+export async function resetPasswordWithToken(token: string, password: string): Promise<Result> {
+  password = String(password)
+  if (password.length < 8 || password.length > 72) return { ok: false, error: 'Password must be 8 to 72 characters.' }
+  const id = await redeemResetToken(String(token), await hashPassword(password))
+  if (!id) return { ok: false, error: 'This reset link has expired or was already used. Ask for a new one.' }
   return { ok: true, value: null }
 }
 
