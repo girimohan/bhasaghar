@@ -1,14 +1,9 @@
-import type { Metadata } from 'next'
+import { publicMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { CalendarDays, Clock, Users, Video } from 'lucide-react'
 import { TrialForm } from './TrialForm'
-import { pageMetadata } from '@/lib/seo/site'
 
-export const metadata: Metadata = pageMetadata({
-  title: 'Live online Nepali classes for kids',
-  description: 'Small, live online Nepali classes for diaspora children aged 6–9. Request a free introductory class from BhasaGhar.',
-  path: '/classes',
-})
+export const metadata = publicMetadata("/classes")
 
 const weeks = [
   { ne: 'नमस्ते', title: 'Say hello', description: 'Greetings, introducing yourself and everyday polite words.' },

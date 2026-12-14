@@ -1,18 +1,20 @@
-import type { Metadata } from 'next'
+import { publicMetadata, SITE_ORIGIN, SITE_NAME } from '@/lib/seo'
 import { BrandLink } from '@/components/Brand'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { CHAPTERS, TOOLS } from '@/lib/contents'
 import { SiteFooter } from '@/components/SiteFooter'
-import { SITE_DESCRIPTION, pageMetadata } from '@/lib/seo/site'
-import { JsonLd, organization, website } from '@/lib/seo/JsonLd'
+import { JsonLd, organization } from '@/lib/seoJsonLd'
 
-export const metadata: Metadata = pageMetadata({
-  title: 'BhasaGhar: Learn Nepali online for kids',
-  description: SITE_DESCRIPTION,
-  path: '/',
-  absoluteTitle: true,
-})
+export const metadata = publicMetadata("/")
+
+const siteStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  alternateName: 'भाषाघर',
+  url: SITE_ORIGIN + '/',
+}
 
 const ROLES = [
   { title: 'Students', detail: 'Follow the lessons, earn XP and keep a daily streak.', href: '/register?role=student' },
@@ -23,7 +25,7 @@ const ROLES = [
 export default function HomePage() {
   return (
     <div className="landing">
-      <JsonLd data={[organization(), website()]} />
+      <JsonLd data={[siteStructuredData, organization]} />
       <header className="landing-nav">
         <BrandLink />
         <nav className="flex items-center gap-1 text-sm">
@@ -39,7 +41,7 @@ export default function HomePage() {
       <main>
         <section className="hero">
           <p className="eyebrow" lang="ne">भाषाघर</p>
-          <h1>Learn Nepali, <br className="hidden sm:block" />one letter at a time.</h1>
+          <h1>Learn Nepali online, <br className="hidden sm:block" />one letter at a time.</h1>
           <p className="hero-sub">
             Short lessons, an alphabet explorer, flashcards and a typing tutor
             for Nepali children growing up around the world.
@@ -66,7 +68,7 @@ export default function HomePage() {
           <div className="list">
             {CHAPTERS.map(item => (
               <Link key={item.href} href={item.href} className="list-row">
-                <span lang="ne" className="list-mark" aria-hidden="true">{item.ne.slice(0, 1)}</span>
+                <span lang="ne" className="list-mark">{item.ne.slice(0, 1)}</span>
                 <span className="flex-1"><strong>{item.title}</strong> <span lang="ne" className="muted text-sm">{item.ne}</span>
                   <span className="block muted text-sm">{item.detail}</span></span>
                 <ArrowRight size={16} className="muted" />

@@ -8,12 +8,15 @@ module.exports = phase => {
   }
   return {
     poweredByHeader: false,
-    // Signed-in areas and one-person pages never belong in search results. Their layouts are
-    // client components, so the header is set here rather than in page metadata.
+    // These routes are account utilities (not public educational content).
+    // Keep them crawlable so search engines can read the noindex response header;
+    // all existing authentication and authorization checks still apply.
     async headers() {
-      const noindex = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]
-      return ['/student', '/teacher', '/parent', '/admin', '/lessons/demo', '/api']
-        .flatMap(base => [{ source: base, headers: noindex }, { source: `${base}/:path*`, headers: noindex }])
+      const accountRoutes = ['/admin/:path*', '/student/:path*', '/parent/:path*', '/teacher/:path*',
+        '/login', '/register', '/forgot-password', '/reset-password', '/set-password', '/api/:path*']
+      return accountRoutes.map(source => ({
+        source, headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      }))
     },
     // The GK quiz first lived at /learn/quiz?quiz=gk: keep those links working.
     async redirects() {

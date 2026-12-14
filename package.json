@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test:live-classes": "node --experimental-strip-types --test tests/live-classes.test.mjs",
     "test:mobile-reveal": "node --experimental-strip-types --test tests/mobile-reveal.test.mjs",
-    "test:google-auth": "node --experimental-strip-types --test tests/google-auth.test.mjs"
+    "test:google-auth": "node --experimental-strip-types --test tests/google-auth.test.mjs",
+    "test:seo": "node --experimental-strip-types --test tests/seo.test.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.2",

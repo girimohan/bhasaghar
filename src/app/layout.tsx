@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
+import { SHARE_IMAGE, SITE_ORIGIN, SITE_NAME } from '@/lib/seo'
 import '@/styles/globals.css'
 import '@/styles/engage.css'
 import { Celebration } from '@/components/engage/Celebration'
-import { SHARE_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/seo/site'
 
 // Fonts are served from the site itself (files in src/fonts) with fallbacks sized to match, so
 // text shows at once, does not jump when the font arrives, and builds never wait on Google Fonts.
@@ -20,33 +20,23 @@ const mono = localFont({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: 'BhasaGhar: Learn Nepali online for kids',
+    default: 'BhasaGhar (भाषाघर) — Learn Nepali Online',
     template: '%s | BhasaGhar',
   },
-  description: SITE_DESCRIPTION,
-  applicationName: SITE_NAME,
-  keywords: ['learn nepali', 'nepali for kids', 'devanagari alphabet', 'nepali typing', 'nepali quiz', 'nepali diaspora', 'nepali lessons online'],
-  authors: [{ name: SITE_NAME }],
-  creator: SITE_NAME,
-  category: 'education',
-  formatDetection: { telephone: false, email: false, address: false },
+  description: 'Learn Nepali language and culture — designed for diaspora children around the world. Practise Devanagari, everyday words, greetings, and counting through short lessons.',
+  keywords: ['nepali language', 'learn nepali', 'devanagari', 'nepali for kids', 'nepali diaspora', 'nepali lessons'],
+  authors: [{ name: 'BhasaGhar' }],
   openGraph: {
     type: 'website',
-    locale: 'en_GB',
+    locale: 'en_US',
     siteName: SITE_NAME,
-    title: 'BhasaGhar: Learn Nepali online for kids',
-    description: SITE_DESCRIPTION,
-    url: '/',
+    title: 'BhasaGhar — Learn Nepali Online',
+    description: 'Interactive Nepali language learning for diaspora children.',
     images: [SHARE_IMAGE],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'BhasaGhar: Learn Nepali online for kids',
-    description: SITE_DESCRIPTION,
-    images: [SHARE_IMAGE],
-  },
+  twitter: { card: 'summary_large_image', images: [SHARE_IMAGE] },
 }
 
 export const viewport: Viewport = {
