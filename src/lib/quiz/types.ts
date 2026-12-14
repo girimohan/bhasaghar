@@ -5,11 +5,16 @@ export type LevelId = 'little' | 'primary' | 'junior' | 'senior'
 
 export type TopicId = 'letters' | 'words' | 'numbers' | 'phrases' | 'sentences' | 'reading' | 'culture'
 
+/** Topics of the Nepal general-knowledge bank. `culture` is shared with the language bank. */
+export type GkTopicId = 'symbols' | 'geography' | 'nature' | 'history' | 'culture' | 'heritage' | 'people' | 'civics' | 'science' | 'sports'
+
+export type AnyTopicId = TopicId | GkTopicId
+
 type Base = {
   /** Stable id: progress on this device is stored under it, so never reuse or rename one. */
   id: string
   level: LevelId
-  topic: TopicId
+  topic: AnyTopicId
   /** The question, in English. Devanagari inside it is shown in the Nepali font. */
   prompt: string
   /** A big picture or Nepali word shown above the question. */

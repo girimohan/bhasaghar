@@ -9,7 +9,8 @@ import { SENIOR } from './bank-senior'
 import type { LevelId, Question, TopicId } from './types'
 
 export * from './types'
-export { QUIZ_LEVELS, QUIZ_TOPICS } from './levels'
+export { QUIZ_LEVELS, QUIZ_TOPICS, type QuizLevel, type QuizTopic } from './levels'
+export { GK_QUESTIONS, GK_TOPICS, GK_LEVELS } from './gk'
 
 export const QUESTIONS: Question[] = [...LITTLE, ...PRIMARY, ...JUNIOR, ...SENIOR, ...GENERATED]
 
