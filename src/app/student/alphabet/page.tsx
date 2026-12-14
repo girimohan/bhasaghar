@@ -32,7 +32,7 @@ function CharDetailPanel({ char, onClose, learned, onLearn }: { char: CharData; 
           className="w-24 h-24 rounded-3xl flex items-center justify-center flex-shrink-0"
           style={{ background: 'linear-gradient(135deg, rgba(220,20,60,0.08), rgba(212,131,26,0.12))' }}
         >
-          <span className="nepali-text text-6xl font-bold" style={{ color: 'var(--color-text)' }}>
+          <span lang="ne" className="nepali-text text-6xl font-bold" style={{ color: 'var(--color-text)' }}>
             {char.char}
           </span>
         </div>
@@ -64,7 +64,7 @@ function CharDetailPanel({ char, onClose, learned, onLearn }: { char: CharData; 
                 Example word
               </div>
               <div className="flex items-baseline gap-3">
-                <span className="nepali-text text-3xl font-bold" style={{ color: 'var(--color-text)' }}>
+                <span lang="ne" className="nepali-text text-3xl font-bold" style={{ color: 'var(--color-text)' }}>
                   {char.example}
                 </span>
                 <span className="text-sm" style={{ color: 'var(--color-text-muted)' }}>
@@ -72,7 +72,7 @@ function CharDetailPanel({ char, onClose, learned, onLearn }: { char: CharData; 
                 </span>
               </div>
               <div className="mt-2 text-xs" style={{ color: 'var(--color-text-muted)' }}>
-                Notice the <span className="nepali-text font-bold" style={{ color: 'var(--color-crimson)' }}>{char.char}</span> character in this word.
+                Notice the <span lang="ne" className="nepali-text font-bold" style={{ color: 'var(--color-crimson)' }}>{char.char}</span> character in this word.
               </div>
             </div>
           )}
@@ -160,7 +160,7 @@ export default function AlphabetPage() {
                 boxShadow: activeTab === tab.key ? 'var(--shadow-sm)' : 'none',
               }}
             >
-              <span className="nepali-text text-base mr-1.5">{tab.labelNe}</span>
+              <span lang="ne" className="nepali-text text-base mr-1.5">{tab.labelNe}</span>
               {tab.label}
             </button>
           ))}
@@ -254,14 +254,14 @@ export default function AlphabetPage() {
           <div>
             <p className="font-semibold mb-2">Aspirated vs. Unaspirated</p>
             <p style={{ color: 'var(--color-text-muted)' }}>
-              Nepali has pairs like <strong className="nepali-text">क</strong> (ka) and <strong className="nepali-text">ख</strong> (kha).
+              Nepali has pairs like <strong lang="ne" className="nepali-text">क</strong> (ka) and <strong lang="ne" className="nepali-text">ख</strong> (kha).
               The <em>h</em> means a puff of air — hold your hand in front of your mouth and feel the breath.
             </p>
           </div>
           <div>
             <p className="font-semibold mb-2">Retroflex Consonants</p>
             <p style={{ color: 'var(--color-text-muted)' }}>
-              Characters like <strong className="nepali-text">ट</strong> (ṭa) and <strong className="nepali-text">ड</strong> (ḍa)
+              Characters like <strong lang="ne" className="nepali-text">ट</strong> (ṭa) and <strong lang="ne" className="nepali-text">ड</strong> (ḍa)
               are pronounced with the tongue curled back to touch the roof of the mouth.
             </p>
           </div>

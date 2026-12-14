@@ -13,7 +13,7 @@ const WEEKDAY = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
 export function TodayPanel() {
   const progress = useProgress()
   return (
-    <section className="today" aria-label="Today">
+    <section className={`today ${progress ? '' : 'today-loading'}`} aria-label="Today">
       <StreakCard progress={progress} />
       <WordOfDay progress={progress} />
     </section>
@@ -39,7 +39,7 @@ function StreakCard({ progress }: { progress: Progress | null }) {
         {week.map(d => (
           <li key={d.day} className={`${d.done ? 'is-done' : ''} ${d.isToday ? 'is-today' : ''}`} title={d.day}>
             <span>{WEEKDAY[new Date(d.day + 'T12:00').getDay()]}</span>
-            <i aria-label={d.done ? 'practised' : 'not yet'}>{d.done ? '✓' : ''}</i>
+            <i role="img" aria-label={d.done ? 'practised' : 'not yet'}>{d.done ? '✓' : ''}</i>
           </li>
         ))}
       </ol>

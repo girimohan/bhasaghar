@@ -8,6 +8,13 @@ module.exports = phase => {
   }
   return {
     poweredByHeader: false,
+    // Signed-in areas and one-person pages never belong in search results. Their layouts are
+    // client components, so the header is set here rather than in page metadata.
+    async headers() {
+      const noindex = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]
+      return ['/student', '/teacher', '/parent', '/admin', '/lessons/demo', '/api']
+        .flatMap(base => [{ source: base, headers: noindex }, { source: `${base}/:path*`, headers: noindex }])
+    },
     // The GK quiz first lived at /learn/quiz?quiz=gk: keep those links working.
     async redirects() {
       return ['learn', 'student'].map(area => ({

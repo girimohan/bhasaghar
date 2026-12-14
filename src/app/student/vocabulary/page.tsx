@@ -41,7 +41,7 @@ function FlashCard({ word, onKnow, onLearn }: { word: Vocab; onKnow: () => void;
             <div className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: 'rgba(255,255,255,0.6)' }}>
               {word.en}
             </div>
-            <div className="nepali-text text-6xl font-bold text-white mb-2">
+            <div lang="ne" className="nepali-text text-6xl font-bold text-white mb-2">
               {word.ne}
             </div>
             <div className="font-mono text-xl text-white opacity-80 mb-2">/{word.ro}/</div>
@@ -203,7 +203,7 @@ export default function VocabularyPage() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="nepali-text text-3xl font-bold" style={{ color: 'var(--color-text)' }}>
+                      <div lang="ne" className="nepali-text text-3xl font-bold" style={{ color: 'var(--color-text)' }}>
                         {word.ne}
                       </div>
                       <div className="font-mono text-xs mt-0.5" style={{ color: 'var(--color-text-muted)' }}>

@@ -1,7 +1,17 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { CHAPTERS, TOOLS } from '@/lib/contents'
 import { SiteFooter } from '@/components/SiteFooter'
+import { SITE_DESCRIPTION, pageMetadata } from '@/lib/seo/site'
+import { JsonLd, organization, website } from '@/lib/seo/JsonLd'
+
+export const metadata: Metadata = pageMetadata({
+  title: 'BhasaGhar: Learn Nepali online for kids',
+  description: SITE_DESCRIPTION,
+  path: '/',
+  absoluteTitle: true,
+})
 
 const ROLES = [
   { title: 'Students', detail: 'Follow the lessons, earn XP and keep a daily streak.', href: '/register?role=student' },
@@ -12,6 +22,7 @@ const ROLES = [
 export default function HomePage() {
   return (
     <div className="landing">
+      <JsonLd data={[organization(), website()]} />
       <header className="landing-nav">
         <Link href="/" className="brand">
           <span className="brand-mark" lang="ne">भ</span>
@@ -38,7 +49,7 @@ export default function HomePage() {
             <Link href="/learn" className="btn btn-primary">Start exploring <ArrowRight size={16} /></Link>
             <Link href="/learn/typing" className="btn btn-secondary">⌨️ Try the typing tutor</Link>
           </div>
-          <p className="hero-letters" lang="ne" aria-hidden="true">अ आ इ ई उ क ख ग घ</p>
+          <p className="hero-letters" lang="ne" aria-hidden="true" data-letters="अ आ इ ई उ क ख ग घ" />
         </section>
 
         <section className="landing-section">
@@ -46,7 +57,7 @@ export default function HomePage() {
           <div className="list">
             {CHAPTERS.map(item => (
               <Link key={item.href} href={item.href} className="list-row">
-                <span lang="ne" className="list-mark">{item.ne.slice(0, 1)}</span>
+                <span lang="ne" className="list-mark" aria-hidden="true">{item.ne.slice(0, 1)}</span>
                 <span className="flex-1"><strong>{item.title}</strong> <span lang="ne" className="muted text-sm">{item.ne}</span>
                   <span className="block muted text-sm">{item.detail}</span></span>
                 <ArrowRight size={16} className="muted" />

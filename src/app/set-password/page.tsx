@@ -4,7 +4,7 @@ import { resetTokenIsValid } from '@/lib/server/passwordReset'
 import SetPasswordForm from './SetPasswordForm'
 
 // The token is in the address: keep it out of the Referer header sent to other sites.
-export const metadata: Metadata = { title: 'Choose a new password', referrer: 'no-referrer' }
+export const metadata: Metadata = { title: 'Choose a new password', referrer: 'no-referrer', robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 
 export default async function SetPassword({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
