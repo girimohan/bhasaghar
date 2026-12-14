@@ -1,5 +1,5 @@
 import { QuizPage } from '@/components/quiz/QuizPage'
 
 export default function StudentQuiz() {
-  return <QuizPage />
+  return <QuizPage gkHref="/student/gk" />
 }

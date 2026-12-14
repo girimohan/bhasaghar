@@ -9,5 +9,6 @@ export const CHAPTERS = [
 
 export const TOOLS = [
   { href: '/learn/typing', emoji: '⌨️', title: 'Typing tutor', detail: 'Learn the keyboard row by row, then type Nepali words.' },
-  { href: '/learn/quiz', emoji: '✏️', title: 'Practice quiz', detail: 'Hundreds of questions in four levels, from age 4 to adult.' },
+  { href: '/learn/quiz', emoji: '✏️', title: 'Language quiz', detail: 'Hundreds of Nepali language questions in four levels, from age 4 to adult.' },
+  { href: '/learn/gk', emoji: '🏔️', title: 'Nepal GK quiz', detail: 'General knowledge about Nepal: places, nature, history, festivals and people.' },
 ]

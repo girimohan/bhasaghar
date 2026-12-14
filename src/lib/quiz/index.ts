@@ -6,12 +6,14 @@ import { LITTLE } from './bank-little'
 import { PRIMARY } from './bank-primary'
 import { JUNIOR } from './bank-junior'
 import { SENIOR } from './bank-senior'
+import { MORE } from './bank-more'
 import type { LevelId, Question, TopicId } from './types'
 
 export * from './types'
-export { QUIZ_LEVELS, QUIZ_TOPICS } from './levels'
+export { QUIZ_LEVELS, QUIZ_TOPICS, type QuizLevel, type QuizTopic } from './levels'
+export { GK_QUESTIONS, GK_TOPICS, GK_LEVELS } from './gk'
 
-export const QUESTIONS: Question[] = [...LITTLE, ...PRIMARY, ...JUNIOR, ...SENIOR, ...GENERATED]
+export const QUESTIONS: Question[] = [...LITTLE, ...PRIMARY, ...JUNIOR, ...SENIOR, ...MORE, ...GENERATED]
 
 export function questionsFor(level: LevelId, topic?: TopicId) {
   return QUESTIONS.filter(q => q.level === level && (!topic || q.topic === topic))

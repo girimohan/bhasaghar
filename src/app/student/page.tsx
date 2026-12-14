@@ -15,7 +15,8 @@ const CHAPTERS = [
 
 const TOOLS = [
   ['typing', '⌨️', 'Typing tutor', 'Learn the keyboard, then type Nepali words.'],
-  ['quiz', '✏️', 'Practice quiz', 'Test yourself and review your answers.'],
+  ['quiz', '✏️', 'Language quiz', 'Test your Nepali and review your answers.'],
+  ['gk', '🏔️', 'Nepal GK quiz', 'General knowledge about Nepal, in four levels.'],
   ['achievements', '🏅', 'Achievements', 'See the badges you have earned.'],
 ]
 
@@ -44,7 +45,7 @@ export default function StudentDashboard() {
 
       <section className="space-y-3">
         <h2 className="section-title">Tools</h2>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           {TOOLS.map(([path, emoji, title, detail]) => (
             <Link key={path} href={'/student/' + path} className="tile">
               <span className="text-2xl" aria-hidden="true">{emoji}</span>
