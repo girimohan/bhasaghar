@@ -1,5 +1,6 @@
 'use client'
 
+import { BrandLink } from '@/components/Brand'
 import { useState } from 'react'
 import Link from 'next/link'
 import { requestPasswordReset } from '@/lib/actions'
@@ -19,7 +20,7 @@ export default function ForgotPassword() {
     } catch { setMessage('Could not send the reset email. Please try again.') }
     finally { setPending(false) }
   }
-  return <main className="max-w-md mx-auto p-6 mt-12"><h1 className="font-display text-3xl mb-5">Forgot your password?</h1>
+  return <main className="max-w-md mx-auto p-6 mt-12"><div className="mb-6"><BrandLink /></div><h1 className="font-display text-3xl mb-5">Forgot your password?</h1>
     {sent
       ? <div className="card p-5 space-y-3" role="status">
           <p>If an account uses that email, we have sent it a link to choose a new password.</p>

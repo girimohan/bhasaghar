@@ -1,3 +1,4 @@
+import { BrandLink } from '@/components/Brand'
 import Link from 'next/link'
 import { SiteFooter } from '@/components/SiteFooter'
 
@@ -6,10 +7,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="landing">
       <header className="landing-nav">
-        <Link href="/" className="brand">
-          <span className="brand-mark" lang="ne">भ</span>
-          <span>BhasaGhar</span>
-        </Link>
+        <BrandLink />
         <nav className="flex items-center gap-1 text-sm">
           <Link href="/classes" className="nav-link hidden md:inline-flex">Live classes</Link>
           <Link href="/learn" className="nav-link hidden sm:inline-flex">Explore</Link>

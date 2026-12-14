@@ -1,4 +1,5 @@
 'use client'
+import { BrandMark } from '@/components/Brand'
 import { useState } from 'react'
 import Link from 'next/link'
 import { PortalAccess } from '@/components/PortalAccess'
@@ -21,8 +22,7 @@ export default function ParentLayout({ children }: { children: React.ReactNode }
     <div className="flex flex-col h-full">
       <div className="p-5 border-b" style={{ borderColor: 'var(--color-border)' }}>
         <Link href="/" className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold nepali-text"
-            style={{ background: 'linear-gradient(135deg, #1a4d1a, #0a2d0a)' }}>न</div>
+          <BrandMark size={36} />
           <div>
             <div className="font-display font-bold" style={{ color: 'var(--color-text)' }}>BhasaGhar</div>
             <div className="text-xs font-medium text-green-700">Parent Portal</div>
@@ -55,8 +55,7 @@ export default function ParentLayout({ children }: { children: React.ReactNode }
       <div className="lg:hidden fixed top-0 left-0 right-0 z-50 h-14 flex items-center justify-between px-4 border-b"
         style={{ background: 'white', borderColor: 'var(--color-border)' }}>
         <Link href="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold nepali-text text-sm"
-            style={{ background: 'linear-gradient(135deg, #1a4d1a, #0a2d0a)' }}>न</div>
+          <BrandMark size={32} />
           <span className="font-display font-bold" style={{ color: 'var(--color-text)' }}>Parent Portal</span>
         </Link>
         <button className="btn btn-ghost p-2" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)}>

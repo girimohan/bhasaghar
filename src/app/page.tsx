@@ -1,3 +1,4 @@
+import { BrandLink } from '@/components/Brand'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { CHAPTERS, TOOLS } from '@/lib/contents'
@@ -13,10 +14,7 @@ export default function HomePage() {
   return (
     <div className="landing">
       <header className="landing-nav">
-        <Link href="/" className="brand">
-          <span className="brand-mark" lang="ne">भ</span>
-          <span>BhasaGhar</span>
-        </Link>
+        <BrandLink />
         <nav className="flex items-center gap-1 text-sm">
           <Link href="/learn" className="nav-link hidden sm:inline-flex">Explore</Link>
           <Link href="/learn/typing" className="nav-link hidden sm:inline-flex">Typing tutor</Link>

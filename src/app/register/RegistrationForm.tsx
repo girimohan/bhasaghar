@@ -1,5 +1,6 @@
 'use client'
 
+import { BrandMark, BrandLink } from '@/components/Brand'
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -93,12 +94,7 @@ export default function RegistrationForm({ googleEnabled }: { googleEnabled: boo
 
         <div className="relative">
           <Link href="/" className="flex items-center gap-2.5 text-white">
-            <div
-              className="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-base nepali-text"
-              style={{ background: 'rgba(232,184,75,0.2)', color: '#E8B84B' }}
-            >
-              न
-            </div>
+            <BrandMark size={40} />
             <div>
               <div className="font-display font-bold text-lg text-white">BhasaGhar</div>
               <div className="nepali-text text-xs" style={{ color: 'rgba(232,184,75,0.8)' }}>भाषाघर</div>
@@ -139,6 +135,7 @@ export default function RegistrationForm({ googleEnabled }: { googleEnabled: boo
       {/* Right panel - form */}
       <div className="flex-1 flex items-center justify-center p-6">
         <div className="w-full max-w-md">
+          <div className="lg:hidden mb-5"><BrandLink /></div>
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 text-sm mb-8 transition-colors hover:opacity-70"
