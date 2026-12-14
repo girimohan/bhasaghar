@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import { PortalAccess } from '@/components/PortalAccess'
 import { AppShell, type NavGroup } from '@/components/AppShell'
+import { Flag } from 'lucide-react'
 import { signOut } from '@/lib/actions'
 
 const GROUPS: NavGroup[] = [
@@ -15,6 +16,9 @@ const GROUPS: NavGroup[] = [
     { icon: Type, label: 'Alphabet', href: '/student/alphabet' },
     { icon: Layers, label: 'Vocabulary', href: '/student/vocabulary' },
     { icon: Landmark, label: 'Culture', href: '/student/culture' },
+  ] },
+  { title: 'Nepal', items: [
+    { icon: Flag, label: 'Explore Nepal', href: '/student/nepal', badge: 'New' },
   ] },
   { title: 'Tools', items: [
     { icon: Keyboard, label: 'Typing tutor', href: '/student/typing', badge: 'New' },

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { CHAPTERS, TOOLS } from '@/lib/contents'
+import { TodayPanel } from '@/components/engage/TodayPanel'
 
 export default function LearnOverview() {
   return (
@@ -10,6 +11,8 @@ export default function LearnOverview() {
         <h1>Start exploring</h1>
         <p className="muted">Everything here works without an account. Sign up to follow the lessons and keep your progress.</p>
       </header>
+
+      <TodayPanel />
 
       <section className="space-y-3">
         <h2 className="section-title">Chapters</h2>

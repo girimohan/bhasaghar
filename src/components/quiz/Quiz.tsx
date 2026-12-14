@@ -7,6 +7,7 @@ import {
   type AnyTopicId, type LevelId, type Question, type QuizLevel, type QuizTopic,
 } from '@/lib/quiz'
 import { NeText } from './NeText'
+import { recordActivity } from '@/lib/engage/progress'
 
 const STORAGE_KEY = 'bhasaghar.quiz.v1'
 const SESSION_SIZE = 10
@@ -145,6 +146,15 @@ export function Quiz({ questions = QUESTIONS, topics: topicList = QUIZ_TOPICS, l
     }
     setPhase('done')
   }, [answers, index, items.length, mode, setKey, storageKey])
+
+  // A finished round counts towards the daily streak, stars and badges.
+  // GK question ids start with "gk-", which keeps the two quizzes' stars apart.
+  useEffect(() => {
+    if (phase !== 'done' || items.length === 0) return
+    const percent = Math.round((answers.filter(a => a.correct).length / items.length) * 100)
+    const bank = items[0].question.id.startsWith('gk-') ? 'gk' : 'language'
+    recordActivity({ id: `quiz:${bank}:${mode}:${setKey}`, kind: 'quiz', stars: starsFor(percent), title: mode === 'mistakes' ? 'Mistakes practised' : 'Quiz round finished' })
+  }, [phase, answers, items, mode, setKey])
 
   // Keyboard: 1–4 answers, Enter checks or moves on, Backspace takes back a tile.
   useEffect(() => {

@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import '@/styles/globals.css'
+import '@/styles/engage.css'
+import { Celebration } from '@/components/engage/Celebration'
 
 export const metadata: Metadata = {
   title: {
@@ -33,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
+        <Celebration />
       </body>
     </html>
   )
