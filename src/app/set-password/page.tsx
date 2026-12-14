@@ -1,3 +1,4 @@
+import { BrandLink } from '@/components/Brand'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { resetTokenIsValid } from '@/lib/server/passwordReset'
@@ -10,7 +11,7 @@ export const dynamic = 'force-dynamic'
 export default async function SetPassword({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
   const { token } = await searchParams
   const valid = typeof token === 'string' && token.length > 0 && token.length < 200 && await resetTokenIsValid(token)
-  return <main className="max-w-md mx-auto p-6 mt-12"><h1 className="font-display text-3xl mb-5">Choose a new password</h1>
+  return <main className="max-w-md mx-auto p-6 mt-12"><div className="mb-6"><BrandLink /></div><h1 className="font-display text-3xl mb-5">Choose a new password</h1>
     {valid
       ? <SetPasswordForm token={token} />
       : <div className="card p-5 space-y-3">
