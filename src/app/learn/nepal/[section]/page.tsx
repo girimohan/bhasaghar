@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { isPublicSeoPath, publicMetadata } from '@/lib/seo'
+import { ToolJsonLd } from '@/lib/seoJsonLd'
 import { notFound } from 'next/navigation'
 import { NepalSection } from '@/components/nepal/NepalPages'
 import { NEPAL_SECTIONS } from '@/lib/nepal/sections'
@@ -22,5 +23,6 @@ export default async function NepalSectionPage({ params }: Params) {
   const { section } = await params
   const found = NEPAL_SECTIONS.find(s => s.slug === section)
   if (!found) notFound()
-  return <NepalSection slug={found.slug} />
+  const path = '/learn/nepal/' + found.slug
+  return <>{isPublicSeoPath(path) && <ToolJsonLd path={path} />}<NepalSection slug={found.slug} /></>
 }

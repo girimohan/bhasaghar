@@ -47,7 +47,7 @@ export default function LoginForm({ googleEnabled }: { googleEnabled: boolean })
       >
         <div className="absolute inset-0 pointer-events-none">
           {['क', 'ख', 'ग', 'अ', 'म', 'न', 'स', 'र', 'प', 'ह'].map((c, i) => (
-            <span
+            <span lang="ne"
               key={i}
               className="absolute nepali-text font-bold pointer-events-none select-none"
               style={{
@@ -71,13 +71,13 @@ export default function LoginForm({ googleEnabled }: { googleEnabled: boolean })
             <BrandMark size={40} />
             <div>
               <div className="font-display font-bold text-lg text-white">BhasaGhar</div>
-              <div className="nepali-text text-xs" style={{ color: 'rgba(232,184,75,0.8)' }}>भाषाघर</div>
+              <div lang="ne" className="nepali-text text-xs" style={{ color: 'rgba(232,184,75,0.8)' }}>भाषाघर</div>
             </div>
           </Link>
         </div>
 
         <div className="relative">
-          <div className="nepali-text text-5xl font-bold mb-4" style={{ color: '#E8B84B' }}>
+          <div lang="ne" className="nepali-text text-5xl font-bold mb-4" style={{ color: '#E8B84B' }}>
             स्वागत छ!
           </div>
           <h2 className="font-display text-4xl font-bold text-white mb-4">
@@ -93,14 +93,14 @@ export default function LoginForm({ googleEnabled }: { googleEnabled: boolean })
             className="px-4 py-3 rounded-xl text-sm"
             style={{ background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.7)' }}
           >
-            <span className="nepali-text text-lg block" style={{ color: '#E8B84B' }}>नमस्ते</span>
+            <span lang="ne" className="nepali-text text-lg block" style={{ color: '#E8B84B' }}>नमस्ते</span>
             <span>Hello in Nepali</span>
           </div>
           <div
             className="px-4 py-3 rounded-xl text-sm"
             style={{ background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.7)' }}
           >
-            <span className="nepali-text text-lg block" style={{ color: '#E8B84B' }}>धन्यवाद</span>
+            <span lang="ne" className="nepali-text text-lg block" style={{ color: '#E8B84B' }}>धन्यवाद</span>
             <span>Thank you</span>
           </div>
         </div>

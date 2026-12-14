@@ -77,7 +77,7 @@ export default function RegistrationForm({ googleEnabled }: { googleEnabled: boo
       >
         <div className="absolute inset-0 pointer-events-none">
           {['अ', 'आ', 'इ', 'ई', 'उ', 'ए', 'ओ'].map((c, i) => (
-            <span
+            <span lang="ne"
               key={i}
               className="absolute nepali-text font-bold pointer-events-none select-none"
               style={{
@@ -97,13 +97,13 @@ export default function RegistrationForm({ googleEnabled }: { googleEnabled: boo
             <BrandMark size={40} />
             <div>
               <div className="font-display font-bold text-lg text-white">BhasaGhar</div>
-              <div className="nepali-text text-xs" style={{ color: 'rgba(232,184,75,0.8)' }}>भाषाघर</div>
+              <div lang="ne" className="nepali-text text-xs" style={{ color: 'rgba(232,184,75,0.8)' }}>भाषाघर</div>
             </div>
           </Link>
         </div>
 
         <div className="relative">
-          <div className="nepali-text text-5xl font-bold mb-4" style={{ color: '#E8B84B' }}>
+          <div lang="ne" className="nepali-text text-5xl font-bold mb-4" style={{ color: '#E8B84B' }}>
             सुरु गर्नुहोस्!
           </div>
           <h2 className="font-display text-4xl font-bold text-white mb-4">
@@ -192,7 +192,7 @@ export default function RegistrationForm({ googleEnabled }: { googleEnabled: boo
                     <div className="flex-1">
                       <div className="font-bold" style={{ color: 'var(--color-text)' }}>
                         {r.label}
-                        <span className="nepali-text text-sm ml-2 font-normal" style={{ color: 'var(--color-brand)' }}>
+                        <span lang="ne" className="nepali-text text-sm ml-2 font-normal" style={{ color: 'var(--color-brand)' }}>
                           {r.labelNe}
                         </span>
                       </div>

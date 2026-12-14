@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { CHAPTERS, TOOLS } from '@/lib/contents'
 import { SiteFooter } from '@/components/SiteFooter'
+import { JsonLd, organization } from '@/lib/seoJsonLd'
 
 export const metadata = publicMetadata("/")
 
@@ -24,7 +25,7 @@ const ROLES = [
 export default function HomePage() {
   return (
     <div className="landing">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteStructuredData).replace(/</g, '\\u003c') }} />
+      <JsonLd data={[siteStructuredData, organization]} />
       <header className="landing-nav">
         <BrandLink />
         <nav className="flex items-center gap-1 text-sm">
@@ -50,7 +51,7 @@ export default function HomePage() {
             <Link href="/learn/typing" className="btn btn-secondary">⌨️ Try the typing tutor</Link>
             <Link href="/classes" className="btn btn-secondary">Live Nepali classes <ArrowRight size={16} /></Link>
           </div>
-          <p className="hero-letters" lang="ne" aria-hidden="true">अ आ इ ई उ क ख ग घ</p>
+          <p className="hero-letters" lang="ne" aria-hidden="true" data-letters="अ आ इ ई उ क ख ग घ" />
         </section>
 
         <section className="landing-section" aria-labelledby="live-class-offer">

@@ -4,6 +4,14 @@ import type { Metadata } from 'next'
 export const SITE_ORIGIN = 'https://www.bhasaghar.com'
 export const SITE_NAME = 'BhasaGhar'
 
+/** The share card shown when a page is posted on WhatsApp, Facebook, X and the like. */
+export const SHARE_IMAGE = {
+  url: '/og.png',
+  width: 1200,
+  height: 630,
+  alt: 'BhasaGhar: Learn Nepali, one letter at a time. Free alphabet, words, typing tutor, quizzes and Explore Nepal.',
+}
+
 export const PUBLIC_SEO = {
   "/": { title: "Learn Nepali Online for Kids", description: "Learn Nepali with BhasaGhar: free alphabet practice, vocabulary, quizzes, typing and Nepal culture for diaspora families. Explore live online Nepali classes for children." },
   "/classes": { title: "Live Online Nepali Classes for Kids", description: "Find small live online Nepali classes for children aged 6–9 growing up abroad. Request a free introductory lesson and practise Nepali with a teacher." },
@@ -47,7 +55,7 @@ export function publicMetadata(path: PublicSeoPath): Metadata {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_US', url, title: fullTitle, description },
-    twitter: { card: 'summary', title: fullTitle, description },
+    openGraph: { type: 'website', siteName: SITE_NAME, locale: 'en_US', url, title: fullTitle, description, images: [SHARE_IMAGE] },
+    twitter: { card: 'summary_large_image', title: fullTitle, description, images: [SHARE_IMAGE] },
   }
 }

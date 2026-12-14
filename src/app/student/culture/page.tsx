@@ -147,7 +147,7 @@ export default function CulturePage() {
           {/* Header */}
           <div className="p-4 sm:p-8" style={{ background: `linear-gradient(135deg, ${detail.color}12, ${detail.color}06)` }}>
             <div className="text-5xl mb-4">{detail.emoji}</div>
-            <div className="nepali-text text-3xl font-bold mb-2" style={{ color: detail.color }}>{detail.title_ne}</div>
+            <div lang="ne" className="nepali-text text-3xl font-bold mb-2" style={{ color: detail.color }}>{detail.title_ne}</div>
             <h1 className="font-display text-2xl font-bold mb-3" style={{ color: 'var(--color-text)' }}>{detail.title_en}</h1>
             <div className="flex gap-2 flex-wrap">
               {detail.tags.map(t => (
@@ -170,7 +170,7 @@ export default function CulturePage() {
               <div className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: detail.color }}>
                 Key Phrase
               </div>
-              <div className="nepali-text text-3xl font-bold mb-2" style={{ color: 'var(--color-text)' }}>
+              <div lang="ne" className="nepali-text text-3xl font-bold mb-2" style={{ color: 'var(--color-text)' }}>
                 {detail.nepali_phrase.ne}
               </div>
               <div style={{ color: 'var(--color-text-muted)' }}>{detail.nepali_phrase.en}</div>
@@ -188,7 +188,7 @@ export default function CulturePage() {
                     className="flex items-center gap-4 p-4 rounded-xl"
                     style={{ background: 'var(--color-bg)', border: '1px solid var(--color-border)' }}
                   >
-                    <div className="nepali-text text-2xl font-bold" style={{ color: 'var(--color-text)' }}>{v.ne}</div>
+                    <div lang="ne" className="nepali-text text-2xl font-bold" style={{ color: 'var(--color-text)' }}>{v.ne}</div>
                     <div>
                       <div className="font-mono text-xs" style={{ color: 'var(--color-text-muted)' }}>/{v.ro}/</div>
                       <div className="font-semibold text-sm" style={{ color: 'var(--color-text)' }}>{v.en}</div>
@@ -228,7 +228,7 @@ export default function CulturePage() {
           </span>
         ))}
         <div className="relative">
-          <div className="nepali-text text-2xl font-bold mb-2" style={{ color: '#E8B84B' }}>
+          <div lang="ne" className="nepali-text text-2xl font-bold mb-2" style={{ color: '#E8B84B' }}>
             संस्कृति र भाषा
           </div>
           <h2 className="font-display text-2xl font-bold text-white mb-2">
@@ -278,7 +278,7 @@ export default function CulturePage() {
             >
               <div>
                 <div className="text-4xl mb-3">{item.emoji}</div>
-                <div className="nepali-text text-lg font-bold" style={{ color: item.color }}>{item.title_ne}</div>
+                <div lang="ne" className="nepali-text text-lg font-bold" style={{ color: item.color }}>{item.title_ne}</div>
                 <div className="font-bold mt-0.5" style={{ color: 'var(--color-text)' }}>{item.title_en}</div>
               </div>
             </div>
