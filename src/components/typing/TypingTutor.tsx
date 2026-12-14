@@ -167,7 +167,7 @@ export function TypingTutor() {
           <p className="text-sm muted">{level.subtitle}</p>
           <p className="mt-1">{level.tip}</p>
         </div>
-        <div className="flex gap-1.5" aria-label="Exercises">
+        <div className="flex flex-wrap gap-x-1.5 gap-y-5" aria-label="Exercises">
           {level.passages.map((p, index) => (
             <button
               key={p.id}

@@ -596,7 +596,7 @@ a.card:hover { border-color: #D9CFBF; }
 
 .trail { position: relative; height: 6px; margin: 0.75rem 1.5rem 0.25rem 0.75rem; border-radius: 999px; background: var(--color-soft); }
 .trail-fill { height: 100%; border-radius: 999px; background: #86C9A0; transition: width 0.15s ease; }
-.trail-buddy { position: absolute; top: 50%; transform: translate(-50%, -62%); font-size: 1.4rem; transition: left 0.15s ease; }
+.trail-buddy { position: absolute; top: 50%; transform: translate(-50%, -62%) scaleX(-1); font-size: 1.4rem; transition: left 0.15s ease; }
 .trail-goal { position: absolute; right: -0.25rem; top: 50%; transform: translateY(-62%); font-size: 1.1rem; }
 
 .type-window {
