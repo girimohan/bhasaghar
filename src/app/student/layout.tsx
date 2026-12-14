@@ -41,6 +41,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
       <AppShell
         groups={GROUPS}
         root="/student"
+        toolsBase="/student"
         footer={<button className="side-link w-full" onClick={handleSignOut}><LogOut size={17} strokeWidth={1.75} /> Sign out</button>}
       >
         {children}

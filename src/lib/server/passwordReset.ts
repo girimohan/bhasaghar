@@ -1,13 +1,12 @@
 import 'server-only'
-import { createHash, randomBytes } from 'node:crypto'
+import { randomBytes } from 'node:crypto'
 import { db } from './db'
 import { sendEmail } from './email'
+import { digest, withinLimit } from './rateLimit'
 
 export const RESET_MINUTES = 30
 const PER_EMAIL_PER_HOUR = 3
 const PER_IP_PER_HOUR = 10
-
-const digest = (value: string) => createHash('sha256').update(value).digest('hex')
 
 /** The site's own address for links in emails. Never taken from request headers, which a caller controls. */
 export function appUrl(): string {
@@ -17,17 +16,6 @@ export function appUrl(): string {
     ? process.env.VERCEL_PROJECT_PRODUCTION_URL
     : process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL
   return host ? `https://${host}` : 'http://localhost:3000'
-}
-
-/** Records one request in the bucket and says whether it is still within the hourly limit. */
-async function withinLimit(bucket: string, limit: number): Promise<boolean> {
-  const sql = db()
-  const [, , counted] = await sql.transaction([
-    sql`delete from auth.rate_limits where hit_at < now() - interval '1 day'`,
-    sql`insert into auth.rate_limits(bucket) values (${bucket})`,
-    sql`select count(*)::int as n from auth.rate_limits where bucket = ${bucket} and hit_at > now() - interval '1 hour'`,
-  ])
-  return (counted[0].n as number) <= limit
 }
 
 /** Creates a single-use reset token for the account and returns the link. Earlier unused links stop working. */
