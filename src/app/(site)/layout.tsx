@@ -11,6 +11,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           <span>BhasaGhar</span>
         </Link>
         <nav className="flex items-center gap-1 text-sm">
+          <Link href="/classes" className="nav-link hidden md:inline-flex">Live classes</Link>
           <Link href="/learn" className="nav-link hidden sm:inline-flex">Explore</Link>
           <Link href="/login" className="nav-link">Sign in</Link>
           <Link href="/register" className="btn btn-primary btn-sm">Start free</Link>

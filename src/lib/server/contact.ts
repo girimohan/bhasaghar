@@ -22,7 +22,7 @@ const escapeHtml = (value: string) =>
 /** Removes line breaks and control characters from a one-line field (they could bend an email header). */
 const oneLine = (value: string) => value.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim()
 
-export async function deliverContactMessage(input: ContactInput, ip: string): Promise<ContactOutcome> {
+export async function deliverContactMessage(input: ContactInput, ip: string, kind: 'contact' | 'trial' = 'contact'): Promise<ContactOutcome> {
   // Bots fill the hidden "website" field or submit instantly. Tell them it worked and send nothing.
   if (input.website.trim() || !Number.isFinite(input.startedAt) || Date.now() - input.startedAt < MIN_FILL_MS) return 'sent'
 
@@ -38,12 +38,14 @@ export async function deliverContactMessage(input: ContactInput, ip: string): Pr
   if (!(await withinLimit('contact-ip:' + digest(ip), PER_IP_PER_HOUR))) return 'limited'
   if (!(await withinLimit('contact-site', SITE_PER_DAY, 24 * 60))) return 'limited'
 
+  const label = kind === 'trial' ? 'live class trial' : 'contact'
+  const heading = kind === 'trial' ? 'New parent interest request for a BhasaGhar live class.' : 'New message from the BhasaGhar contact form.'
   const sent = await sendEmail({
     to,
     replyTo: { email, name },
-    subject: `BhasaGhar contact: ${name}`.slice(0, 150),
-    text: `New message from the BhasaGhar contact form.\n\nName: ${name}\nEmail: ${email}\n\n${message}\n\nReply to this email to answer ${name}.`,
-    html: `<p>New message from the BhasaGhar contact form.</p>
+    subject: `BhasaGhar ${label}: ${name}`.slice(0, 150),
+    text: `${heading}\n\nName: ${name}\nEmail: ${email}\n\n${message}\n\nReply to this email to answer ${name}.`,
+    html: `<p>${heading}</p>
 <p><strong>Name:</strong> ${escapeHtml(name)}<br><strong>Email:</strong> ${escapeHtml(email)}</p>
 <p style="white-space:pre-wrap">${escapeHtml(message)}</p>
 <p style="color:#6F6458">Reply to this email to answer ${escapeHtml(name)}.</p>`,
