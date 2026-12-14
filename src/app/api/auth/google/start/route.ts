@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { GOOGLE_COOKIE, GOOGLE_COOKIE_PATH, GOOGLE_START_PATH, googleRole, type GoogleMode } from '@/lib/googleAuth'
+import { GOOGLE_COOKIE, GOOGLE_COOKIE_PATH, googleAuthErrorPath, googleStartOriginMatches, googleRole, type GoogleMode } from '@/lib/googleAuth'
 import { beginGoogleOAuth, googleOAuthConfig } from '@/lib/server/googleOAuth'
 
 export const runtime = 'nodejs'
@@ -11,20 +11,24 @@ export async function GET(request: NextRequest) {
   const requestedRole = googleRole(request.nextUrl.searchParams.get('role'))
   const role = requestedRole ?? 'student'
   function fail(code: string) {
-    const target = new URL(mode === 'register' ? '/register' : '/login', config?.origin ?? request.nextUrl.origin)
-    target.searchParams.set('google_error', code)
-    if (mode === 'register') target.searchParams.set('role', role)
-    return NextResponse.redirect(target, { status: 303, headers: { 'Cache-Control': 'no-store' } })
+    return new NextResponse(null, {
+      status: 303, headers: {
+        Location: googleAuthErrorPath(mode, role, code),
+        'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer',
+      },
+    })
   }
   if (!config) return fail('disabled')
   if (mode === 'register' && !requestedRole) return fail('invalid_role')
 
-  // Use the canonical configured origin before setting a host-only state cookie.
-  if (request.nextUrl.origin !== config.origin) {
-    const canonical = new URL(GOOGLE_START_PATH, config.origin)
-    canonical.searchParams.set('mode', mode)
-    if (mode === 'register') canonical.searchParams.set('role', role)
-    return NextResponse.redirect(canonical, 303)
+  // Do not redirect to a differently configured origin: a hosting-layer
+  // domain redirect can send the browser straight back here forever.
+  // Never start OAuth on a host that cannot receive its host-only state cookie.
+  if (!googleStartOriginMatches(request.nextUrl.origin, config.origin)) {
+    console.error('[google auth] callback origin does not match start origin', {
+      actual: request.nextUrl.origin, configured: config.origin,
+    })
+    return fail('origin_mismatch')
   }
   const ip = request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
   try {
