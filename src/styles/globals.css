@@ -569,11 +569,6 @@ a.card:hover { border-color: #D9CFBF; }
 .hero-sub { font-size: 1.125rem; max-width: 34rem; color: var(--color-text-muted); }
 .hero-letters { margin-top: 1.5rem; font-size: 1.75rem; letter-spacing: 0.5em; color: #D9CFBF; }
 .landing-section { padding: 1.5rem 0; display: grid; gap: 0.75rem; }
-.landing-foot {
-  margin-top: 3rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--color-border);
-  display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--color-text-muted);
-}
-
 /* ============================================================
    TYPING TUTOR
    ============================================================ */

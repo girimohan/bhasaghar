@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { CHAPTERS, TOOLS } from '@/lib/contents'
+import { SiteFooter } from '@/components/SiteFooter'
 
 const ROLES = [
   { title: 'Students', detail: 'Follow the lessons, earn XP and keep a daily streak.', href: '/register?role=student' },
@@ -19,6 +20,7 @@ export default function HomePage() {
         <nav className="flex items-center gap-1 text-sm">
           <Link href="/learn" className="nav-link hidden sm:inline-flex">Explore</Link>
           <Link href="/learn/typing" className="nav-link hidden sm:inline-flex">Typing tutor</Link>
+          <Link href="/about" className="nav-link hidden sm:inline-flex">About</Link>
           <Link href="/login" className="nav-link">Sign in</Link>
           <Link href="/register" className="btn btn-primary btn-sm">Start free</Link>
         </nav>
@@ -79,10 +81,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="landing-foot">
-        <span>© BhasaGhar</span>
-        <span lang="ne">नेपाली भाषा, घरैमा</span>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

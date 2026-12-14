@@ -1,6 +1,10 @@
 import 'server-only'
 
-type Message = { to: string; subject: string; text: string; html: string }
+type Message = {
+  to: string; subject: string; text: string; html: string
+  /** Where replies go, such as the visitor who sent a contact message. */
+  replyTo?: { email: string; name?: string }
+}
 
 const NAME = 'BhasaGhar'
 
@@ -24,6 +28,7 @@ export async function sendEmail(message: Message): Promise<boolean> {
         subject: message.subject,
         textContent: message.text,
         htmlContent: message.html,
+        ...(message.replyTo ? { replyTo: message.replyTo } : {}),
       }),
     })
   } else if (process.env.RESEND_API_KEY) {
@@ -36,6 +41,7 @@ export async function sendEmail(message: Message): Promise<boolean> {
         subject: message.subject,
         text: message.text,
         html: message.html,
+        ...(message.replyTo ? { reply_to: message.replyTo.email } : {}),
       }),
     })
   } else {
