@@ -1,5 +1,6 @@
 'use client'
 
+import { BrandLink } from '@/components/Brand'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -9,15 +10,6 @@ import { SiteFooter } from '@/components/SiteFooter'
 
 export type NavItem = { icon: LucideIcon; label: string; href: string; badge?: string }
 export type NavGroup = { title: string; items: NavItem[] }
-
-function Brand() {
-  return (
-    <Link href="/" className="brand">
-      <span className="brand-mark" lang="ne">भ</span>
-      <span>BhasaGhar</span>
-    </Link>
-  )
-}
 
 /** Minimal app frame: a grouped sidebar on desktop, a slide-over menu on phones. */
 export function AppShell({ groups, root, footer, toolsBase = '/learn', children }: {
@@ -59,13 +51,13 @@ export function AppShell({ groups, root, footer, toolsBase = '/learn', children 
   return (
     <div className="shell">
       <aside className="shell-side">
-        <div className="shell-brand"><Brand /><StreakPill /></div>
+        <div className="shell-brand"><BrandLink /><StreakPill /></div>
         {nav}
         {footer && <div className="shell-foot">{footer}</div>}
       </aside>
 
       <header className="shell-top">
-        <Brand />
+        <BrandLink />
         <button className="btn btn-ghost p-2" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>

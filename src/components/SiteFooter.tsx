@@ -1,3 +1,4 @@
+import { BrandLink } from '@/components/Brand'
 import Link from 'next/link'
 
 /** Site-wide footer: the mission, the tools and the pages about the site. */
@@ -21,10 +22,7 @@ export function SiteFooter({ base = '/learn' }: {
     <footer className="site-foot">
       <div className="site-foot-grid">
         <div className="site-foot-mission">
-          <Link href="/" className="brand">
-            <span className="brand-mark" lang="ne">भ</span>
-            <span>BhasaGhar</span>
-          </Link>
+          <BrandLink />
           <p className="muted text-sm">
             Helping Nepali children around the world read, write and love their language with free practice and optional live classes.
           </p>

@@ -1,5 +1,6 @@
 'use client'
 
+import { BrandLink } from '@/components/Brand'
 import { useState } from 'react'
 import Link from 'next/link'
 import { changePassword } from '@/lib/actions'
@@ -20,7 +21,7 @@ export default function ChangePassword() {
     } catch { setMessage('Could not update your password. Please try again.') }
     finally { setPending(false) }
   }
-  return <main className="max-w-md mx-auto p-6 mt-12"><h1 className="font-display text-3xl mb-5">Change your password</h1>
+  return <main className="max-w-md mx-auto p-6 mt-12"><div className="mb-6"><BrandLink /></div><h1 className="font-display text-3xl mb-5">Change your password</h1>
     <form className="card p-5 space-y-3" onSubmit={submit}>
       <label htmlFor="current">Current password</label>
       <input className="input" type="password" name="current" id="current" autoComplete="current-password" required />

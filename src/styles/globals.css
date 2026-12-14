@@ -482,11 +482,7 @@ a.card:hover { border-color: #D9CFBF; }
 .muted { color: var(--color-text-muted); }
 
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 650; letter-spacing: -0.01em; color: var(--color-text); }
-.brand-mark {
-  width: 1.9rem; height: 1.9rem; border-radius: 0.5rem;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: var(--color-crimson); color: white; font-family: var(--font-nepali); font-size: 1rem; line-height: 1;
-}
+.brand-mark { display: block; flex-shrink: 0; border-radius: 0.25rem; }
 
 .shell { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
 .shell-side {
