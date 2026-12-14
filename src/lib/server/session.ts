@@ -20,7 +20,7 @@ export async function checkPassword(email: string, password: string): Promise<st
   // Compare against a dummy hash when the email is unknown so timing does not reveal accounts.
   const hash = user?.encrypted_password || '$2b$10$4IkckSChajb9pD.OUkxb/.5jtKopppS.4a7LZ.pE.6QO6BfBjtYhu'
   const ok = await bcrypt.compare(password, hash)
-  return ok && user ? user.id : null
+  return ok && user?.encrypted_password ? user.id : null
 }
 
 /** Starts a session for the account and sets the session cookie. */

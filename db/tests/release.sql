@@ -55,5 +55,37 @@ do $$ begin
   assert not has_table_privilege('anon','auth.password_resets','select');
   assert not has_table_privilege('authenticated','auth.password_resets','select');
   assert not has_table_privilege('authenticated','auth.rate_limits','insert');
+  assert not has_table_privilege('anon','auth.google_oauth_requests','select');
+  assert not has_table_privilege('authenticated','auth.google_oauth_requests','select');
+  assert not has_column_privilege('authenticated','auth.users','google_sub','update');
+end $$;
+reset role;
+do $$
+declare
+  new_user uuid;
+  changed integer;
+begin
+  insert into auth.users(email, encrypted_password, google_sub, raw_user_meta_data, email_confirmed_at)
+    values('google-pilot-test@example.invalid',null,'google-test-subject','{"role":"parent","full_name":"Test Parent"}',now())
+    returning id into new_user;
+  assert (select role='parent' from public.profiles where id=new_user);
+  assert (select encrypted_password is null and google_sub='google-test-subject' from auth.users where id=new_user);
+
+  insert into auth.users(email,google_sub,raw_user_meta_data)
+    values('google-pilot-test@example.invalid','different-sub','{"role":"student"}') on conflict do nothing;
+  get diagnostics changed = row_count;
+  assert changed=0, 'Existing email must not create another account';
+
+  insert into auth.users(email,google_sub,raw_user_meta_data)
+    values('different-email@example.invalid','google-test-subject','{"role":"teacher"}') on conflict do nothing;
+  get diagnostics changed = row_count;
+  assert changed=0, 'Google subject must be unique';
+
+  insert into auth.google_oauth_requests(state_hash,nonce,code_verifier,mode,role,expires_at)
+    values('test-state','test-nonce','test-verifier','register','parent',now()+interval '10 minutes');
+  delete from auth.google_oauth_requests where state_hash='test-state' and expires_at>now();
+  assert found, 'OAuth request must be consumable once';
+  delete from auth.google_oauth_requests where state_hash='test-state' and expires_at>now();
+  assert not found, 'Consumed OAuth request cannot be replayed';
 end $$;
 rollback;
