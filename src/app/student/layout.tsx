@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import {
-  Home, BookOpen, Type, Layers, Landmark, HelpCircle, Keyboard, Award, LogOut,
+  Home, BookOpen, Type, Layers, Landmark, HelpCircle, Keyboard, Award, LogOut, Mountain,
 } from 'lucide-react'
 import { PortalAccess } from '@/components/PortalAccess'
 import { AppShell, type NavGroup } from '@/components/AppShell'
@@ -18,7 +18,8 @@ const GROUPS: NavGroup[] = [
   ] },
   { title: 'Tools', items: [
     { icon: Keyboard, label: 'Typing tutor', href: '/student/typing', badge: 'New' },
-    { icon: HelpCircle, label: 'Practice quiz', href: '/student/quiz' },
+    { icon: HelpCircle, label: 'Language quiz', href: '/student/quiz' },
+    { icon: Mountain, label: 'Nepal GK quiz', href: '/student/gk', badge: 'New' },
   ] },
   { title: 'Progress', items: [
     { icon: Award, label: 'Achievements', href: '/student/achievements' },

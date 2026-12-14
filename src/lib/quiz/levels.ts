@@ -1,4 +1,4 @@
-import type { LevelId, TopicId } from './types'
+import type { AnyTopicId, LevelId } from './types'
 
 export type QuizLevel = {
   id: LevelId
@@ -16,7 +16,9 @@ export const QUIZ_LEVELS: QuizLevel[] = [
   { id: 'senior', emoji: '🏔️', title: 'Teens & adults', ages: 'Ages 13+', grades: 'Grade 7 and up', detail: 'Respectful forms, past tense, retelling, longer reading and culture.' },
 ]
 
-export const QUIZ_TOPICS: { id: TopicId; emoji: string; title: string }[] = [
+export type QuizTopic = { id: AnyTopicId; emoji: string; title: string }
+
+export const QUIZ_TOPICS: QuizTopic[] = [
   { id: 'letters', emoji: 'अ', title: 'Letters' },
   { id: 'words', emoji: '📚', title: 'Words' },
   { id: 'numbers', emoji: '१', title: 'Numbers' },

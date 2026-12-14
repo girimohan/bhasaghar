@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Compass, Type, Layers, Landmark, HelpCircle, Keyboard, BookOpen } from 'lucide-react'
+import { Compass, Type, Layers, Landmark, HelpCircle, Keyboard, BookOpen, Mountain } from 'lucide-react'
 import { AppShell, type NavGroup } from '@/components/AppShell'
 
 const GROUPS: NavGroup[] = [
@@ -13,7 +13,8 @@ const GROUPS: NavGroup[] = [
   ] },
   { title: 'Tools', items: [
     { icon: Keyboard, label: 'Typing tutor', href: '/learn/typing', badge: 'New' },
-    { icon: HelpCircle, label: 'Practice quiz', href: '/learn/quiz' },
+    { icon: HelpCircle, label: 'Language quiz', href: '/learn/quiz' },
+    { icon: Mountain, label: 'Nepal GK quiz', href: '/learn/gk', badge: 'New' },
   ] },
   { title: 'With an account', items: [
     { icon: BookOpen, label: '38 lessons', href: '/register?role=student' },

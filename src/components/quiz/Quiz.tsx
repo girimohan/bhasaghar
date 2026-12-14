@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, RotateCcw, X } from 'lucide-react'
 import {
-  QUESTIONS, QUIZ_LEVELS, QUIZ_TOPICS, questionsFor,
-  type LevelId, type Question, type TopicId,
+  QUESTIONS, QUIZ_LEVELS, QUIZ_TOPICS,
+  type AnyTopicId, type LevelId, type Question, type QuizLevel, type QuizTopic,
 } from '@/lib/quiz'
 import { NeText } from './NeText'
 
@@ -14,17 +14,17 @@ const SESSION_SIZE = 10
 /** What this device remembers: the last level, each question's latest result, and best stars per set. */
 type Saved = { level?: LevelId; results: Record<string, 0 | 1>; stars: Record<string, number> }
 
-function load(): Saved {
+function load(key: string): Saved {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') as Partial<Saved>
+    const saved = JSON.parse(localStorage.getItem(key) ?? '{}') as Partial<Saved>
     return { level: saved.level, results: saved.results ?? {}, stars: saved.stars ?? {} }
   } catch {
     return { results: {}, stars: {} }
   }
 }
 
-function store(saved: Saved) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)) } catch { /* storage unavailable */ }
+function store(key: string, saved: Saved) {
+  try { localStorage.setItem(key, JSON.stringify(saved)) } catch { /* storage unavailable */ }
 }
 
 function shuffle<T>(items: T[]): T[] {
@@ -42,7 +42,7 @@ function starsFor(percent: number) {
   return 1
 }
 
-type Topic = TopicId | 'all'
+type Topic = AnyTopicId | 'all'
 type Mode = 'practice' | 'mistakes'
 
 /** A question as shown in this session: options and tiles already shuffled. */
@@ -66,7 +66,10 @@ const CHEERS = [
   { ne: 'धेरै राम्रो!', en: 'Very good!' },
 ]
 
-export function Quiz() {
+/** Which bank to play. Defaults to the language quiz; the GK quiz passes its own questions, topics and storage key. */
+export type QuizProps = { questions?: Question[]; topics?: QuizTopic[]; levels?: QuizLevel[]; storageKey?: string }
+
+export function Quiz({ questions = QUESTIONS, topics: topicList = QUIZ_TOPICS, levels = QUIZ_LEVELS, storageKey = STORAGE_KEY }: QuizProps = {}) {
   const [saved, setSaved] = useState<Saved>({ results: {}, stars: {} })
   const [levelId, setLevelId] = useState<LevelId>('primary')
   const [topic, setTopic] = useState<Topic>('all')
@@ -78,13 +81,13 @@ export function Quiz() {
   const [placed, setPlaced] = useState<number[]>([])
 
   useEffect(() => {
-    const data = load()
+    const data = load(storageKey)
     setSaved(data)
     if (data.level) setLevelId(data.level)
-  }, [])
+  }, [storageKey])
 
-  const level = QUIZ_LEVELS.find(l => l.id === levelId)!
-  const levelQuestions = useMemo(() => questionsFor(levelId), [levelId])
+  const level = levels.find(l => l.id === levelId)!
+  const levelQuestions = useMemo(() => questions.filter(q => q.level === levelId), [questions, levelId])
   const pool = useMemo(() => levelQuestions.filter(q => topic === 'all' || q.topic === topic), [levelQuestions, topic])
   const mistakes = pool.filter(q => saved.results[q.id] === 0)
   const setKey = `${levelId}:${topic}`
@@ -94,7 +97,7 @@ export function Quiz() {
     setTopic('all')
     const next = { ...saved, level: id }
     setSaved(next)
-    store(next)
+    store(storageKey, next)
   }
 
   function start(nextMode: Mode) {
@@ -124,10 +127,10 @@ export function Quiz() {
     setAnswers(previous => [...previous, { given, correct }])
     setSaved(previous => {
       const next = { ...previous, results: { ...previous.results, [item.question.id]: correct ? 1 as const : 0 as const } }
-      store(next)
+      store(storageKey, next)
       return next
     })
-  }, [item, answers, index])
+  }, [item, answers, index, storageKey])
 
   const next = useCallback(() => {
     if (!answers[index]) return
@@ -136,12 +139,12 @@ export function Quiz() {
     if (mode === 'practice') {
       setSaved(previous => {
         const updated = { ...previous, stars: { ...previous.stars, [setKey]: Math.max(previous.stars[setKey] ?? 0, starsFor(percent)) } }
-        store(updated)
+        store(storageKey, updated)
         return updated
       })
     }
     setPhase('done')
-  }, [answers, index, items.length, mode, setKey])
+  }, [answers, index, items.length, mode, setKey, storageKey])
 
   // Keyboard: 1–4 answers, Enter checks or moves on, Backspace takes back a tile.
   useEffect(() => {
@@ -171,15 +174,15 @@ export function Quiz() {
 
   // ── Pick a level and a topic ──────────────────────────────
   if (phase === 'pick') {
-    const topics = QUIZ_TOPICS.filter(t => levelQuestions.some(q => q.topic === t.id))
+    const topics = topicList.filter(t => levelQuestions.some(q => q.topic === t.id))
     const mastered = (qs: Question[]) => qs.filter(q => saved.results[q.id] === 1).length
     return (
       <div className="space-y-8">
         <section className="space-y-3">
           <h2 className="section-title">Who is playing?</h2>
           <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Level">
-            {QUIZ_LEVELS.map(l => {
-              const qs = QUESTIONS.filter(q => q.level === l.id)
+            {levels.map(l => {
+              const qs = questions.filter(q => q.level === l.id)
               const done = mastered(qs)
               const active = l.id === levelId
               return (
@@ -231,7 +234,7 @@ export function Quiz() {
         <p className="text-xs muted">
           New questions come first, then ones you missed. Progress is saved on this device.{' '}
           {Object.keys(saved.results).length > 0 && (
-            <button className="underline" onClick={() => { if (window.confirm('Clear all quiz progress on this device?')) { const cleared = { level: levelId, results: {}, stars: {} }; setSaved(cleared); store(cleared) } }}>
+            <button className="underline" onClick={() => { if (window.confirm('Clear all quiz progress on this device?')) { const cleared = { level: levelId, results: {}, stars: {} }; setSaved(cleared); store(storageKey, cleared) } }}>
               Reset progress
             </button>
           )}
@@ -296,7 +299,7 @@ export function Quiz() {
     <div className={`space-y-5 ${big ? 'quiz-big' : ''}`}>
       <div className="flex flex-wrap items-center gap-2">
         <span className="chip"><span aria-hidden="true">{level.emoji}</span> {level.title}</span>
-        <span className="chip">{mode === 'mistakes' ? 'Mistakes' : topic === 'all' ? 'Mixed' : QUIZ_TOPICS.find(t => t.id === topic)?.title}</span>
+        <span className="chip">{mode === 'mistakes' ? 'Mistakes' : topic === 'all' ? 'Mixed' : topicList.find(t => t.id === topic)?.title}</span>
         <button className="btn btn-ghost btn-sm ml-auto" onClick={() => setPhase('pick')}><X size={16} /> Stop</button>
       </div>
 
