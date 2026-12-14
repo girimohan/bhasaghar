@@ -727,3 +727,16 @@ a.card:hover { border-color: #D9CFBF; }
 .gk-theme .level-tile.is-active { border-color: var(--color-nepal-blue); box-shadow: inset 0 0 0 1px var(--color-nepal-blue); }
 .gk-theme .level-bar > span { background: var(--color-crimson); }
 .gk-theme .chip-active { background: var(--color-nepal-blue); border-color: var(--color-nepal-blue); }
+
+/* Explicitly opened learning panels must clear the 3.5rem sticky mobile header. */
+@media (max-width: 1023px) {
+  [data-mobile-reveal] { scroll-margin-top: 4.25rem; }
+  [data-mobile-reveal]:focus:not(:focus-visible) { outline: none; }
+}
+@media (max-width: 640px) {
+  .page { padding: 1.25rem 1rem 2.5rem; gap: 1.25rem; }
+  .quiz-card { padding: 1rem; }
+  .quiz-feedback { flex-wrap: wrap; }
+  .quiz-feedback > .btn { flex: 1 1 100%; }
+  .shell-drawer > aside { width: min(17rem, 90vw); }
+}

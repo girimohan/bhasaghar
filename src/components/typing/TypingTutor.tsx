@@ -1,5 +1,8 @@
 'use client'
 
+import { useMobileReveal } from '@/lib/useMobileReveal'
+import { MOBILE_LEARNING_QUERY } from '@/lib/mobileReveal'
+
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { RotateCcw, ArrowRight, Keyboard as KeyboardIcon } from 'lucide-react'
 import { LEVELS, hintFor, type Level } from '@/lib/typing/levels'
@@ -27,6 +30,7 @@ const CHEERS = [
 ]
 
 export function TypingTutor() {
+  const reveal = useMobileReveal()
   const [levelId, setLevelId] = useState(LEVELS[0].id)
   const [passageIndex, setPassageIndex] = useState(0)
   const [typed, setTyped] = useState('')
@@ -48,7 +52,9 @@ export function TypingTutor() {
 
   const reset = useCallback(() => {
     setTyped(''); setKeystrokes(0); setMistakes(0); setStartedAt(null); setFinishedAt(null)
-    inputRef.current?.focus()
+    if (!window.matchMedia(MOBILE_LEARNING_QUERY).matches || document.activeElement === inputRef.current) {
+      inputRef.current?.focus({ preventScroll: true })
+    }
   }, [])
 
   useEffect(() => { reset() }, [levelId, passageIndex, reset])
@@ -83,6 +89,8 @@ export function TypingTutor() {
     setTyped(next); setKeystrokes(strokes); setMistakes(wrong)
     if (next.length === text.length) {
       setFinishedAt(time)
+      if (window.matchMedia(MOBILE_LEARNING_QUERY).matches) inputRef.current?.blur()
+      reveal('typing-result', { focus: true })
       const earned = starsFor(Math.round(((strokes - wrong) / strokes) * 100))
       setStars(previous => {
         const updated = { ...previous, [passage.id]: Math.max(previous[passage.id] ?? 0, earned) }
@@ -94,6 +102,7 @@ export function TypingTutor() {
   }
 
   function goNext() {
+    reveal('typing-window')
     if (passageIndex < level.passages.length - 1) { setPassageIndex(passageIndex + 1); return }
     const levelIndex = LEVELS.findIndex(l => l.id === level.id)
     if (levelIndex < LEVELS.length - 1) { setLevelId(LEVELS[levelIndex + 1].id); setPassageIndex(0) }
@@ -154,7 +163,7 @@ export function TypingTutor() {
               role="tab"
               aria-selected={l.id === levelId}
               className={`chip ${l.id === levelId ? 'chip-active' : ''}`}
-              onClick={() => { setLevelId(l.id); setPassageIndex(0) }}
+              onClick={() => { setLevelId(l.id); setPassageIndex(0); reveal('typing-window') }}
             >
               <span aria-hidden="true">{l.emoji}</span>
               <span>{index + 1}. {l.title}</span>
@@ -174,7 +183,7 @@ export function TypingTutor() {
             <button
               key={p.id}
               className={`step ${index === passageIndex ? 'step-active' : ''}`}
-              onClick={() => setPassageIndex(index)}
+              onClick={() => { setPassageIndex(index); reveal('typing-window') }}
               aria-label={`Exercise ${index + 1}${stars[p.id] ? `, ${stars[p.id]} stars` : ''}`}
               aria-current={index === passageIndex}
             >
@@ -194,6 +203,7 @@ export function TypingTutor() {
 
       {/* Text window */}
       <div
+        id="typing-window" data-mobile-reveal
         className={`type-window ${focused ? 'is-focused' : ''}`}
         onClick={() => inputRef.current?.focus()}
       >
@@ -205,7 +215,6 @@ export function TypingTutor() {
           autoComplete="off"
           autoCorrect="off"
           spellCheck={false}
-          autoFocus
           defaultValue=""
           onChange={onChange}
           onKeyDown={onKeyDown}
@@ -245,7 +254,7 @@ export function TypingTutor() {
       </dl>
 
       {finished ? (
-        <div className="result animate-scaleIn" role="status">
+        <div id="typing-result" data-mobile-reveal tabIndex={-1} className="result animate-scaleIn" role="status">
           <div className="result-stars" aria-label={`${earned} of 3 stars`}>
             {[1, 2, 3].map(n => <span key={n} className={n <= earned ? 'on' : ''}>★</span>)}
           </div>
@@ -255,7 +264,7 @@ export function TypingTutor() {
             {earned < 3 && ' Go slowly and aim for fewer oops to earn three stars.'}
           </p>
           <div className="flex justify-center gap-2 pt-2">
-            <button className="btn btn-secondary" onClick={reset}><RotateCcw size={16} /> Try again</button>
+            <button className="btn btn-secondary" onClick={() => { reset(); reveal('typing-window') }}><RotateCcw size={16} /> Try again</button>
             <button className="btn btn-primary" onClick={goNext}>Next <ArrowRight size={16} /></button>
           </div>
           <p className="text-xs muted">Press Enter for the next exercise</p>

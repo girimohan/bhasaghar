@@ -1,5 +1,7 @@
 'use client'
 
+import { useMobileReveal } from '@/lib/useMobileReveal'
+
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { MapPin, RotateCcw, Search } from 'lucide-react'
 import { DISTRICTS, PROVINCES, districtsIn, provinceOf, type District, type ProvinceId } from '@/lib/nepal/places'
@@ -10,21 +12,24 @@ import { MatchGame, MiniQuiz, StarRow, pick, shuffle, useBest } from './games'
 type Tab = 'explore' | 'find' | 'hq' | 'province'
 
 export function MapExplorer() {
+  const reveal = useMobileReveal()
   const [tab, setTab] = useState<Tab>('explore')
+  function chooseTab(next: Tab) { setTab(next); reveal('nepal-map-activity', { focus: true }) }
   return (
     <div className="space-y-5">
       <div className="tabs" role="tablist">
         {([['explore', '🗺️ Explore'], ['find', '👆 Find it'], ['hq', '🏢 Headquarters'], ['province', '❓ Which province?']] as const).map(([id, label]) => (
-          <button key={id} role="tab" aria-selected={tab === id} className={`chip ${tab === id ? 'chip-active' : ''}`} onClick={() => setTab(id)}>{label}</button>
+          <button key={id} role="tab" aria-selected={tab === id} className={`chip ${tab === id ? 'chip-active' : ''}`} onClick={() => chooseTab(id)}>{label}</button>
         ))}
       </div>
+      <div id="nepal-map-activity" data-mobile-reveal tabIndex={-1} role="tabpanel">
       {tab === 'explore' && <Explore />}
       {tab === 'find' && <FindGame />}
       {tab === 'hq' && (
         <MatchGame
           id="nepal:map:hq" title="Headquarters matched" leftLabel="District" rightLabel="Headquarters"
           make={() => pick(DISTRICTS.filter(d => d.hq !== d.en), 6).map(d => ({ left: d.en, right: d.hq }))}
-          onDone={() => setTab('explore')}
+          onDone={() => chooseTab('explore')}
         />
       )}
       {tab === 'province' && (
@@ -39,14 +44,16 @@ export function MapExplorer() {
               explain: <>{d.en}&apos;s headquarters is {d.hq}. {province.en} Province&apos;s capital is {province.capital}.</>,
             }
           })}
-          onDone={() => setTab('explore')}
+          onDone={() => chooseTab('explore')}
         />
       )}
+      </div>
     </div>
   )
 }
 
 function Explore() {
+  const reveal = useMobileReveal()
   const [province, setProvince] = useState<ProvinceId | null>(null)
   const [district, setDistrict] = useState<District | null>(null)
   const [query, setQuery] = useState('')
@@ -63,6 +70,7 @@ function Explore() {
     setProvince(d.province)
     setDistrict(d)
     setQuery('')
+    reveal('map-district', { block: 'nearest' })
   }
 
   const marks: Record<string, MapMark> = {}
@@ -88,10 +96,10 @@ function Explore() {
         marks={marks}
         onTap={choose}
       />
-      <MapLegend colorBy="province" active={province} onPick={id => { setProvince(id === province ? null : id as ProvinceId); setDistrict(null) }} />
+      <MapLegend colorBy="province" active={province} onPick={id => { setProvince(id === province ? null : id as ProvinceId); setDistrict(null); if (id !== province) reveal('map-province', { block: 'start' }) }} />
 
       {district && (
-        <div className="place-card animate-fadeIn">
+        <div id="map-district" data-mobile-reveal className="place-card animate-fadeIn">
           <MapPin size={18} className="mt-1 text-[var(--color-crimson)]" />
           <div className="flex-1">
             <p className="text-lg font-semibold">{district.en} <span lang="ne" className="font-normal">{district.ne}</span></p>
@@ -101,7 +109,7 @@ function Explore() {
       )}
 
       {info ? (
-        <section className="province-panel animate-fadeIn" style={{ borderColor: info.color }}>
+        <section id="map-province" data-mobile-reveal className="province-panel animate-fadeIn" style={{ borderColor: info.color }}>
           <div className="flex flex-wrap items-baseline gap-x-3">
             <h2 className="text-xl">{info.en} Province</h2>
             <span lang="ne" className="text-lg">{info.ne} प्रदेश</span>
@@ -114,7 +122,7 @@ function Explore() {
           <p>{info.fact}</p>
           <div className="district-chips">
             {list.map(d => (
-              <button key={d.id} className={`district-chip ${district?.id === d.id ? 'is-active' : ''}`} onClick={() => setDistrict(d)}>
+              <button key={d.id} className={`district-chip ${district?.id === d.id ? 'is-active' : ''}`} onClick={() => { setDistrict(d); reveal('map-district', { block: 'nearest' }) }}>
                 <strong>{d.en}</strong> <span lang="ne">{d.ne}</span>
                 <span className="block text-xs muted">HQ {d.hq}</span>
               </button>
@@ -134,19 +142,21 @@ type Scope = 'provinces' | ProvinceId
 const ROUNDS = 8
 
 function FindGame() {
+  const reveal = useMobileReveal()
   const [scope, setScope] = useState<Scope | null>(null)
+  function chooseScope(next: Scope | null) { setScope(next); reveal('nepal-map-activity', { focus: true }) }
   if (!scope) {
     return (
       <div className="space-y-3">
         <p className="muted">Pick what to find. Start with the provinces, then try the districts of one province.</p>
         <div className="grid gap-2 sm:grid-cols-2">
-          <ScopeTile id="provinces" title="The 7 provinces" detail="Find each province on the whole map" onPick={setScope} />
-          {PROVINCES.map(p => <ScopeTile key={p.id} id={p.id} title={`${p.en} districts`} detail={`${districtsIn(p.id).length} districts, zoomed in`} onPick={setScope} color={p.color} />)}
+          <ScopeTile id="provinces" title="The 7 provinces" detail="Find each province on the whole map" onPick={chooseScope} />
+          {PROVINCES.map(p => <ScopeTile key={p.id} id={p.id} title={`${p.en} districts`} detail={`${districtsIn(p.id).length} districts, zoomed in`} onPick={chooseScope} color={p.color} />)}
         </div>
       </div>
     )
   }
-  return <FindRound key={scope} scope={scope} onBack={() => setScope(null)} />
+  return <FindRound key={scope} scope={scope} onBack={() => chooseScope(null)} />
 }
 
 function ScopeTile({ id, title, detail, onPick, color }: { id: Scope; title: string; detail: string; onPick: (s: Scope) => void; color?: string }) {

@@ -1,5 +1,7 @@
 'use client'
 
+import { useMobileReveal } from '@/lib/useMobileReveal'
+
 import { useState, useMemo } from 'react'
 import { Pronunciation } from '@/components/Pronunciation'
 import { Search, RotateCcw, Volume2, CheckCircle, X, ArrowRight, Filter } from 'lucide-react'
@@ -59,7 +61,7 @@ function FlashCard({ word, onKnow, onLearn }: { word: Vocab; onKnow: () => void;
       </div>
 
       {flipped && (
-        <div className="flex gap-3 animate-fadeIn">
+        <div className="flex flex-wrap justify-center gap-3 animate-fadeIn">
           <button
             onClick={() => { setFlipped(false); onLearn() }}
             className="btn btn-danger flex-1 gap-2"
@@ -81,6 +83,7 @@ function FlashCard({ word, onKnow, onLearn }: { word: Vocab; onKnow: () => void;
 }
 
 export default function VocabularyPage() {
+  const reveal = useMobileReveal()
   const [mode, setMode] = useState<'browse' | 'flashcard'>('browse')
   const [category, setCategory] = useState('all')
   const [search, setSearch] = useState('')
@@ -113,14 +116,16 @@ export default function VocabularyPage() {
     setKnown(prev => new Set([...prev, currentCard.id]))
     setSessionScore(s => ({ ...s, known: s.known + 1 }))
     setCardIndex(i => i + 1)
+    reveal('vocab-activity')
   }
   function handleLearn() {
     setSessionScore(s => ({ ...s, learning: s.learning + 1 }))
     setCardIndex(i => i + 1)
+    reveal('vocab-activity')
   }
 
   return (
-    <div className="p-6 max-w-5xl mx-auto space-y-6">
+    <div className="p-4 sm:p-6 max-w-5xl mx-auto space-y-6">
       {/* Header */}
       <div>
         <div className="badge-pill badge-pill-brand inline-flex mb-2 text-xs">शब्दकोश</div>
@@ -141,7 +146,7 @@ export default function VocabularyPage() {
           ].map(m => (
             <button
               key={m.key}
-              onClick={() => setMode(m.key as 'browse' | 'flashcard')}
+              onClick={() => { setMode(m.key as 'browse' | 'flashcard'); reveal('vocab-activity') }}
               className="px-4 py-2 rounded-lg text-sm font-semibold transition-all"
               style={{
                 background: mode === m.key ? 'white' : 'transparent',
@@ -160,7 +165,7 @@ export default function VocabularyPage() {
           {CATEGORIES.map(cat => (
             <button
               key={cat}
-              onClick={() => { setCategory(cat); setCardIndex(0) }}
+              onClick={() => { setCategory(cat); setCardIndex(0); reveal('vocab-activity', { block: 'nearest' }) }}
               className="badge-pill text-xs capitalize transition-all"
               style={{
                 background: category === cat ? 'var(--color-brand)' : 'var(--color-card)',
@@ -176,7 +181,7 @@ export default function VocabularyPage() {
       </div>
 
       {mode === 'browse' ? (
-        <>
+        <div id="vocab-activity" data-mobile-reveal className="space-y-6">
           {/* Search */}
           <div className="relative max-w-sm">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--color-text-muted)' }} />
@@ -241,10 +246,10 @@ export default function VocabularyPage() {
               <p style={{ color: 'var(--color-text-muted)' }}>No words found</p>
             </div>
           )}
-        </>
+        </div>
       ) : (
         /* Flashcard mode */
-        <div className="max-w-md mx-auto">
+        <div id="vocab-activity" data-mobile-reveal className="max-w-md mx-auto">
           {flashcardDeck.length === 0 ? (
             <div className="card p-10 text-center">
               <div className="text-5xl mb-4">🎉</div>
@@ -255,7 +260,7 @@ export default function VocabularyPage() {
                 You have learned all {filtered.length} words in this category.
               </p>
               <button
-                onClick={() => { setKnown(new Set()); setCardIndex(0); setSessionScore({ known: 0, learning: 0 }) }}
+                onClick={() => { setKnown(new Set()); setCardIndex(0); setSessionScore({ known: 0, learning: 0 }); reveal('vocab-activity') }}
                 className="btn btn-secondary gap-2"
               >
                 <RotateCcw size={16} />

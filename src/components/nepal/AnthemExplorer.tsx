@@ -1,5 +1,7 @@
 'use client'
 
+import { useMobileReveal } from '@/lib/useMobileReveal'
+
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Pause, Play, RotateCcw } from 'lucide-react'
 import { Pronunciation } from '@/components/Pronunciation'
@@ -10,7 +12,9 @@ import { MiniQuiz, OrderGame, pick } from './games'
 type Tab = 'learn' | 'along' | 'order' | 'missing'
 
 export function AnthemExplorer() {
+  const reveal = useMobileReveal()
   const [tab, setTab] = useState<Tab>('learn')
+  function chooseTab(next: Tab) { setTab(next); reveal('nepal-anthem-activity', { focus: true }) }
   return (
     <div className="space-y-5">
       <dl className="facts">
@@ -18,20 +22,21 @@ export function AnthemExplorer() {
       </dl>
       <div className="tabs" role="tablist">
         {([['learn', '📖 Line by line'], ['along', '🎤 Read along'], ['order', '🔢 Put in order'], ['missing', '🧩 Missing word']] as const).map(([id, label]) => (
-          <button key={id} role="tab" aria-selected={tab === id} className={`chip ${tab === id ? 'chip-active' : ''}`} onClick={() => setTab(id)}>{label}</button>
+          <button key={id} role="tab" aria-selected={tab === id} className={`chip ${tab === id ? 'chip-active' : ''}`} onClick={() => chooseTab(id)}>{label}</button>
         ))}
       </div>
+      <div id="nepal-anthem-activity" data-mobile-reveal tabIndex={-1} role="tabpanel">
       {tab === 'learn' && <LineByLine />}
       {tab === 'along' && <ReadAlong />}
       {tab === 'order' && (
         <div className="space-y-3">
           <p className="muted">Tap the eight lines in the order they are sung.</p>
-          <OrderGame id="nepal:anthem:order" title="Anthem lines in order" items={ANTHEM.map(l => l.ne)} ne onDone={() => setTab('learn')} />
+          <OrderGame id="nepal:anthem:order" title="Anthem lines in order" items={ANTHEM.map(l => l.ne)} ne onDone={() => chooseTab('learn')} />
         </div>
       )}
       {tab === 'missing' && (
         <MiniQuiz
-          id="nepal:anthem:missing" title="Missing words found" onDone={() => setTab('learn')}
+          id="nepal:anthem:missing" title="Missing words found" onDone={() => chooseTab('learn')}
           make={() => pick(ANTHEM, 6).map(line => {
             const inLine = line.words.filter(([w]) => line.ne.includes(w))
             const [word] = inLine[Math.floor(Math.random() * inLine.length)]
@@ -46,6 +51,7 @@ export function AnthemExplorer() {
           })}
         />
       )}
+      </div>
       <ul className="tips">
         {ANTHEM_TIPS.map(tip => <li key={tip}>{tip}</li>)}
       </ul>
@@ -54,6 +60,7 @@ export function AnthemExplorer() {
 }
 
 function LineByLine() {
+  const reveal = useMobileReveal()
   const [index, setIndex] = useState(0)
   const [showRoman, setShowRoman] = useState(true)
   const [showMeaning, setShowMeaning] = useState(false)
@@ -64,6 +71,7 @@ function LineByLine() {
 
   function go(to: number) {
     setIndex(to)
+    reveal('anthem-line-card', { block: 'nearest' })
     setRevealed(new Set())
     const next = new Set(seen).add(to)
     setSeen(next)
@@ -80,7 +88,7 @@ function LineByLine() {
           <button key={i} aria-label={`Line ${i + 1}`} aria-current={i === index} className={`${i === index ? 'is-active' : ''} ${seen.has(i) ? 'is-seen' : ''}`} onClick={() => go(i)}>{i + 1}</button>
         ))}
       </div>
-      <article className="anthem-card" key={index}>
+      <article id="anthem-line-card" data-mobile-reveal className="anthem-card" key={index}>
         <p className="text-xs muted">Line {index + 1} of {ANTHEM.length}</p>
         <p className="anthem-line" lang="ne">
           {words.map((w, i) => {

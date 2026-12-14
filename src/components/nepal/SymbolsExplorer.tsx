@@ -1,10 +1,13 @@
 'use client'
 
+import { useMobileReveal } from '@/lib/useMobileReveal'
+
 import { useState } from 'react'
 import { FAST_FACTS, SYMBOLS } from '@/lib/nepal/symbols'
 import { MatchGame } from './games'
 
 export function SymbolsExplorer() {
+  const reveal = useMobileReveal()
   const [play, setPlay] = useState(false)
   return (
     <div className="space-y-6">
@@ -24,15 +27,15 @@ export function SymbolsExplorer() {
         </div>
       </section>
 
-      <section className="space-y-2">
+      <section id="nepal-symbols-play" data-mobile-reveal tabIndex={-1} className="space-y-2">
         <h2 className="section-title">Play</h2>
         {play ? (
           <MatchGame
             id="nepal:symbols:match" title="Symbols matched" leftLabel="Symbol" rightLabel="What it is"
             make={() => SYMBOLS.map(s => ({ left: `${s.emoji} ${s.en}`, right: s.what }))}
-            onDone={() => setPlay(false)}
+            onDone={() => { setPlay(false); reveal('nepal-symbols-play') }}
           />
-        ) : <button className="btn btn-primary" onClick={() => setPlay(true)}>Match the symbols ⭐</button>}
+        ) : <button className="btn btn-primary" onClick={() => { setPlay(true); reveal('nepal-symbols-play', { focus: true }) }}>Match the symbols ⭐</button>}
       </section>
 
       <section className="space-y-2">
